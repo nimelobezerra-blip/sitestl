@@ -14,13 +14,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:n
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>
-header[hidden]{display:none}header{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:end;padding-top:32px}
-header div{align-self:center;padding-bottom:32px}h1{font-size:clamp(36px,5vw,52px)}header p{margin-top:14px;font-size:18px;max-width:34ch}
-header img{display:block;width:100%;height:auto}
-@media(max-width:760px){header{grid-template-columns:minmax(0,1fr);gap:0}header div{padding-bottom:20px}}
-</style>
-<header class="b"><div><h1>Biblioteca STL do Nico</h1><p id="tot">111 arquivos para baixar em 19 projetos. Abra um projeto para ver todas as peças.</p></div><img src="capa.webp" width="1426" height="686" alt="Peças da biblioteca em fila: incensário, case Clipper, cachorro caramelo no hidrante, pote hidrante e cubo de gelo"></header>
+<style>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+<h1>Biblioteca STL do Nico</h1>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:12px;display:grid;gap:10px}
 #q{width:100%;max-width:520px;min-height:46px;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}#q::placeholder{color:var(--soft);opacity:1}
@@ -278,9 +273,7 @@ const list=a=>G.map(([k,n])=>{const x=a.filter(i=>i.g===k);return x.length?`<sec
 function draw(){
  const w=norm(q.value).split(/\s+/).filter(Boolean),find=w.length>0;
  const hit=find?live().filter(i=>w.every(x=>i.k.includes(x))):cur==='fav'?live().filter(i=>fav.has(i.id)):null;
- document.querySelector('header').hidden=find||!!cur;
  ls.innerHTML=hit?(cur==='fav'&&!find?'<div class="hd"><h2>Favoritos</h2></div>':'')+list(hit):cur==='pz'?'':cur==='rem'?'<div class="hd"><h2>Removidos</h2><p>Estes projetos não aparecem na biblioteca. Toque em Repor para os trazer de volta.</p></div>'+home(G.filter(g=>gone.has(g[0])),1):cur?project(cur):shown().length?home(shown()):'<div class="hd"><p>Todos os projetos foram removidos. Abra Removidos para os repor.</p></div>';
- $('tot').textContent=num(live().filter(i=>!i.l).length)+' para baixar em '+shown().length+(shown().length===1?' projeto':' projetos')+'. Abra um projeto para ver todas as peças.';
  const pz=!find&&cur==='pz';$('pz').hidden=!pz;if(pz)startPz();
  $('no').hidden=!hit||hit.length>0;$('no').textContent=find?'Nenhuma peça com esse nome. Tente outra palavra.':'Ainda não há favoritos. Toque na estrela de uma peça para a pôr aqui.';
  $('ch').innerHTML=[['','Projetos'],['pz','Personalizar'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos']]:[])].map(([k,n])=>{const on=!find&&(k?cur===k:!cur);return`<button data-c="${k}" aria-pressed="${on}"${k==='fav'?' class="fv"':''}>${k==='fav'?star:!k&&name[cur]&&!find?'← ':''}${n}${k==='rem'?' ('+gone.size+')':''}</button>`}).join('');

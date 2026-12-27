@@ -6,14 +6,18 @@ const PZ={
  async start(W,files){
   const S=PZ;S.W=W;S.fonts=files.letras;S.capMesh=S.mesh(files.cap);S.core={};
   for(const k of['176','175']){const m=S.mesh(files['case'+k]);S.core[k]=new W.Manifold(new W.Mesh({numProp:3,vertProperties:m.v,triVerts:m.t}))}
+  // case simples, numa só peça, com o mesmo molde interior
+  for(const k of['175','176','177']){const m=S.mesh(files['simples'+k]);S.core['s'+k]=new W.Manifold(new W.Mesh({numProp:3,vertProperties:m.v,triVerts:m.t}))}
   S.cs=W.CrossSection.nonZero(files.perfil.cs);S.TOP=files.perfil.TOP;S.cache=new Map},
  off(d){const k=d.toFixed(3);if(!PZ.cache.has(k))PZ.cache.set(k,PZ.cs.offset(d,'Round',2,96).simplify(.01).extrude(PZ.TOP));return PZ.cache.get(k)},
  // contornos de uma linha de texto, com a origem no início
  line(f,s){let x=0;const c=[];for(const ch of s){if(ch===' '){x+=f.sp;continue}const g=f.g[ch];if(!g)continue;
    for(const k of g[1]){const p=[];for(let i=0;i<k.length;i+=2)p.push([k[i]+x,k[i+1]]);c.push(p)}x+=g[0]}return c},
+ // zona das letras ao longo do isqueiro: início e comprimento
+ zona:o=>o.mod==='s'?[2.4,63.6]:[8.7,56.6],
  // desenho 2D das linhas: u ao longo do isqueiro, v na altura
  layout(o){
-  const f=PZ.fonts[o.font],rows=o.rows.map(r=>r.trim()).filter(Boolean),{W}=PZ,Lu=56.6-o.h,Hv=22.8*o.size,gap=1.3,rh=(Hv-gap*(rows.length-1))/rows.length;
+  const f=PZ.fonts[o.font],rows=o.rows.map(r=>r.trim()).filter(Boolean),{W}=PZ,Lu=PZ.zona(o)[1]-o.h,Hv=22.8*o.size,gap=1.3,rh=(Hv-gap*(rows.length-1))/rows.length;
   let T=null,ratio=9;
   rows.forEach((r,i)=>{const c=PZ.line(f,r);if(!c.length)return;let a=W.CrossSection.nonZero(c);const b=a.bounds(),w=b.max[0]-b.min[0],hh=b.max[1]-b.min[1];
    let sy=rh/hh,sx=sy;if(w*sx>Lu)sx=Lu/w;else if(o.fill)sx=Math.min(Lu/w,sy*1.9);
@@ -25,8 +29,8 @@ const PZ={
   T=T.simplify(.03);const A=T.area(),thin=1-T.offset(-.4,'Round',2,24).offset(.4,'Round',2,24).area()/A;
   return{T,small:ratio<.75,thin:thin>.12}},
  build(o){
-  const{W}=PZ,{Manifold}=W,L=PZ.layout(o),core=PZ.core[o.fit];if(!L)return{m:core,note:''};
-  const n=Math.max(4,Math.round(o.h/.25)),z0=8.7+o.h+(56.6-o.h)/2,parts=[],inner=PZ.off(.1);
+  const{W}=PZ,{Manifold}=W,L=PZ.layout(o),core=PZ.core[(o.mod==='s'?'s':'')+o.fit],[ini,comp]=PZ.zona(o);if(!L)return{m:core,note:''};
+  const n=Math.max(4,Math.round(o.h/.25)),z0=ini+o.h+(comp-o.h)/2,parts=[],inner=PZ.off(.1);
   for(let k=0;k<=n;k++){const d=o.h*k/n;let t=L.T;if(d<.45)t=t.offset(-(.45-d)*.7,'Round',2,16).simplify(.03);if(t.isEmpty())continue;
    const p=t.extrude(15),x=3.05,z=z0-d;
    let s=p.transform([0,0,1,0, 1,0,0,0, 0,1,0,0, x,1,z,1]);
@@ -50,6 +54,12 @@ const PZ={
    out.push(h.buffer,n,z);cd.push(c.buffer,n);at+=30+n.length+z.length}
   const sz=cd.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,sz,true);e.setUint32(16,at,true);
   return new Blob([...out,...cd,e.buffer])},
+ // 3MF simples: só a case, em pé, no centro da mesa
+ async simples3mf(m,name){
+  const x=name.replace(/[<>&"']/g,''),h='<?xml version="1.0" encoding="UTF-8"?>\n';
+  return PZ.zip([['[Content_Types].xml',h+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
+   ['_rels/.rels',h+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
+   ['3D/3dmodel.model',h+`<model unit="millimeter" xml:lang="pt-BR" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Case Clipper ${x}</metadata><resources><object id="1" name="Case Clipper ${x}" type="model">${PZ.xml(m,[0,0,0])}</object></resources><build><item objectid="1" transform="1 0 0 0 1 0 0 0 1 125 125 0"/></build></model>`]])},
  // projeto para o Anycubic Slicer Next: case e tampa na mesa, com pausa na camada 14
  async project(caseMesh,name,T,pics){
   const x=name.replace(/[<>&"']/g,''),ns='xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p"';

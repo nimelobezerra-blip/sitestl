@@ -1,6 +1,6 @@
 # Biblioteca STL do Nico
 
-Site com 111 arquivos STL e 3MF para baixar e mais 37 peças só com imagem, em 19 projetos: Expositor de ovos, Ovo oco com pausa, Chaveiro O, Case Venom, Case Polvo, Case Voronoi, Case Rosebud, Case Leaf Vein, Case magnética, Tabuleiros, Cachorro Caramelo, Cases Clipper, Cubo de gelo, Caixa de IA, Robô hexápode, Caixas e organizadores, Incensário, Busto do Snoop, Patinhos.
+Site com 111 arquivos STL e 3MF para baixar e mais 39 peças só com imagem, em 19 projetos: Expositor de ovos, Ovo oco com pausa, Chaveiro O, Case Venom, Case Polvo, Case Voronoi, Case Rosebud, Case Leaf Vein, Case magnética, Tabuleiros, Cachorro Caramelo, Cases Clipper, Cubo de gelo, Caixa de IA, Robô hexápode, Caixas e organizadores, Incensário, Busto do Snoop, Patinhos.
 
 - `index.html`: o site. As listas `G` (projetos) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.

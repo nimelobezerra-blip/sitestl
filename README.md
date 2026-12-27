@@ -1,8 +1,16 @@
 # Biblioteca STL do Nico
 
-Site com 105 arquivos STL e 3MF para impressão 3D, em 11 projetos: Chaveiro O, Case Leaf Vein (só imagens, por causa da licença do original), Case magnética, Tabuleiros, Cachorro Caramelo, Cases Clipper, Cubo de gelo, Caixa de IA, Robô hexápode, Caixas e organizadores, Incensário.
+Site com 111 arquivos STL e 3MF para baixar e mais 25 peças só com imagem, em 15 projetos: Expositor de ovos, Ovo oco com pausa, Chaveiro O, Case Leaf Vein, Case magnética, Tabuleiros, Cachorro Caramelo, Cases Clipper, Cubo de gelo, Caixa de IA, Robô hexápode, Caixas e organizadores, Incensário, Busto do Snoop, Patinhos.
 
 - `index.html`: o site. As listas `G` (projetos) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.
 - `aba.js`, `personalizar.js`, `trabalho.js` e `p/`: a aba Personalizar, com a case simples (só com o nome) e a case com tampa magnética.
 - `miniaturas.json`: as miniaturas, por `id` da peça.
+
+As peças só com imagem têm um botão para a biblioteca privada, porque a licença do original não permite partilhar o arquivo ou ainda falta confirmá-la.
+
+## Créditos
+
+- **Hexclip e textura da case magnética**: a partir de "Hex Clipper Sleeve", de ELLANAS, CC BY-NC.
+- **Ovo oco com pausa**: a partir de "Fake Egg", de Botaz19, CC BY-NC-SA. Alterado: oco, com furo e pausa. Partilhado com a mesma licença.
+- **Só com imagem**: Case Leaf Vein (original de Ary Young), tabuleiro de folha (original de Preda 3D) e patinhos (original de redcamby).

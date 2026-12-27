@@ -63,10 +63,13 @@ article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}artic
 <script>{
 // projeto: [id, nome, peça da capa]; em cada peça, g = projeto e c = grupo dentro do projeto
 const G=[["chaveiros","Chaveiro O","chaveiro_o_2_faces"]];
-const I=[{"id":"chaveiro_o_2_faces","g":"chaveiros","n":"Preto e branco, O nas duas faces","f":"chaveiro_O_85mm_branco_2_faces.3mf","d":[87.2,31.6,5.0],"s":155208,"src":["arquivos/chaveiro_O_85mm_branco_2_faces.3mf"],"x":0,"dup":"","t":"2026-12-27","c":"Para imprimir"},
-{"id":"chaveiro_o_inteiro","g":"chaveiros","n":"Inteiro, uma cor","f":"chaveiro_O_inteiro_1_cor.stl","d":[87.2,31.6,5.0],"s":507584,"src":["arquivos/chaveiro_O_inteiro_1_cor.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Para imprimir"},
-{"id":"chaveiro_o_placa_preta","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_2_faces_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":582884,"src":["arquivos/chaveiro_O_2_faces_1_placa_preta.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Peças por cor"},
-{"id":"chaveiro_o_branco","g":"chaveiros","n":"O branco das duas faces, cor 2","f":"chaveiro_O_2_faces_2_branco.stl","d":[81.4,25.3,5.0],"s":72884,"src":["arquivos/chaveiro_O_2_faces_2_branco.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Peças por cor"}];
+const I=[{"id":"chaveiro_o_2_faces","g":"chaveiros","n":"Preto e branco, O nas duas faces","f":"chaveiro_O_85mm_branco_2_faces.3mf","d":[87.2,31.6,5.0],"s":155208,"src":["arquivos/chaveiro_O_85mm_branco_2_faces.3mf"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_2_faces_placa","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_2_faces_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":582884,"src":["arquivos/chaveiro_O_2_faces_1_placa_preta.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_2_faces_branco","g":"chaveiros","n":"O branco das duas faces, cor 2","f":"chaveiro_O_2_faces_2_branco.stl","d":[81.4,25.3,5.0],"s":72884,"src":["arquivos/chaveiro_O_2_faces_2_branco.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_rapido","g":"chaveiros","n":"Preto e branco, O só na frente","f":"chaveiro_O_85mm_rapido.3mf","d":[87.2,31.6,5.0],"s":140574,"src":["arquivos/chaveiro_O_85mm_rapido.3mf"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_placa_preta","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_rapido_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":546484,"src":["arquivos/chaveiro_O_rapido_1_placa_preta.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_branco","g":"chaveiros","n":"O branco, cor 2","f":"chaveiro_O_rapido_2_o_branco.stl","d":[81.4,25.3,0.6],"s":36484,"src":["arquivos/chaveiro_O_rapido_2_o_branco.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_inteiro","g":"chaveiros","n":"Inteiro, uma cor","f":"chaveiro_O_rapido_inteiro_1_cor.stl","d":[87.2,31.6,5.0],"s":507584,"src":["arquivos/chaveiro_O_rapido_inteiro_1_cor.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Uma cor"}];
 for(const i of I)i.u=`imagens/${i.id}.webp`;
 const $=i=>document.getElementById(i),ls=$('ls'),q=$('q');
 const nf=(x,d)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});

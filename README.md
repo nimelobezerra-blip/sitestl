@@ -8,4 +8,4 @@ Site com arquivos STL e 3MF para impressão 3D. Cada peça tem miniatura, medida
 
 ## Projetos
 
-- **Chaveiro O**: placa de 5 mm, 85 mm de comprimento, contorno preto, O branco vazado nas duas faces e furo de 4 mm para a argola. O 3MF leva as duas cores: filamento 1 preto, filamento 2 branco.
+- **Chaveiro O**: placa de 5 mm, 85 mm de comprimento, contorno preto, O branco vazado e furo de 4 mm para a argola. Há uma versão com o branco nas duas faces, uma com o branco só na frente (menos trocas de cor) e uma de uma cor. Nos 3MF, o filamento 1 é o preto e o 2 é o branco.

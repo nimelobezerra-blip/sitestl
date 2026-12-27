@@ -20,7 +20,7 @@ header div{align-self:center;padding-bottom:32px}h1{font-size:clamp(36px,5vw,52p
 header img{display:block;width:100%;height:auto}
 @media(max-width:760px){header{grid-template-columns:minmax(0,1fr);gap:0}header div{padding-bottom:20px}}
 </style>
-<header class="b"><div><h1>Biblioteca STL do Nico</h1><p id="tot"></p></div><img src="imagens/capa.webp" width="1349" height="705" alt="Chaveiro preto com um O branco vazado e furo para a argola"></header>
+<header class="b"><div><h1>Biblioteca STL do Nico</h1><p id="tot">100 arquivos em 10 projetos. Abra um projeto para ver todas as peças.</p></div><img src="capa.webp" width="1426" height="686" alt="Peças da biblioteca em fila: incensário, case Clipper, cachorro caramelo no hidrante, pote hidrante e cubo de gelo"></header>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:12px;display:grid;gap:10px}
 #q{width:100%;max-width:520px;min-height:46px;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}#q::placeholder{color:var(--soft);opacity:1}
@@ -58,19 +58,142 @@ article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}artic
 #no{padding-top:48px;font-size:18px}#msg{position:fixed;z-index:9;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:10px;font-weight:600}
 @media(max-width:560px){.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.im{padding:8px}article h3{font-size:16px}}
 </style>
+<style>
+#pz{padding-block:32px 72px}#pz h2{font-size:clamp(32px,4.4vw,46px)}#pz>p{margin-top:8px;color:var(--soft);max-width:62ch}
+.pg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:24px;align-items:start}
+.vw{position:sticky;top:86px;background:var(--tile);border-radius:14px;overflow:hidden}.vw canvas{display:block;width:100%;height:min(66vh,600px);touch-action:pan-y;cursor:grab}
+.vw .wt{position:absolute;inset:auto 0 76px;text-align:center;font-weight:600;pointer-events:none}.vw .wt span{background:var(--bg);border-radius:22px;padding:8px 16px}
+.vb{display:flex;flex-wrap:wrap;gap:8px;padding:12px}.vb button,.sg button{min-height:44px;border:0;border-radius:22px;background:var(--bg);font-weight:600;padding:6px 16px}.vb [aria-pressed=true],.sg [aria-pressed=true]{background:var(--act);color:var(--on)}
+.pf{display:grid;gap:24px}.pf fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}.pf legend{font-size:19px;font-weight:800;padding:0;margin-bottom:10px}
+.pf input[type=text]{width:100%;min-height:46px;font-size:16px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pf label.l{display:grid;gap:4px;font-size:15px;color:var(--soft)}.pf label.c{display:flex;gap:10px;align-items:center;min-height:44px}.pf input[type=checkbox]{width:22px;height:22px;accent-color:var(--act);flex:none}.pf input[type=range]{width:100%;min-height:32px;accent-color:var(--act)}
+#pfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#pfo button{min-height:58px;border:0;border-radius:8px;background:var(--tile);padding:8px}#pfo svg{display:block;width:100%;height:30px;fill:currentColor}#pfo [aria-pressed=true]{background:var(--act);color:var(--on)}
+.sg{display:flex;flex-wrap:wrap;gap:8px}.sg button{background:var(--tile)}.sw button{width:44px;padding:0;border:3px solid var(--rule)}.sw [aria-pressed=true]{border-color:var(--act);outline:2px solid var(--act)}
+.pf small{font-size:14px;color:var(--soft)}#pav{color:var(--bad);font-weight:600}
+.bx{display:grid;gap:10px}.bx button{min-height:48px;border-radius:8px;font-weight:600;border:2px solid var(--act);background:none;color:var(--act);padding:8px 14px}.bx .m{background:var(--act);color:var(--on)}.bx button:disabled{opacity:.55;cursor:progress}
+#pz ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr);gap:24px}.vw{top:0;z-index:4}.bar{position:static}.vw canvas{height:44vh}.vb{padding:8px}.vw .wt{inset-block-end:66px}}
+</style>
+<section id="pz" class="b" hidden aria-label="Personalizar case de isqueiro">
+<h2>Personalizar isqueiro</h2><p>Escreva um nome e baixe a case pronta para imprimir. Por dentro leva o molde do Nico para Clipper; na ponta, a base com 2 ímãs e a tampa com arco para chaves.</p>
+<div class="pg"><div class="vw"><canvas id="pcv" aria-label="Imagem 3D da case. Arraste para girar."></canvas><p class="wt" id="pwt" role="status"><span>Carregando o personalizador</span></p>
+<div class="vb"><button data-v="lado" aria-pressed="true">Fechada</button><button data-v="aberta" aria-pressed="false">Aberta</button><button data-g="1">Ver o verso</button></div></div>
+<form class="pf" id="pf"><fieldset><legend>Nome</legend>
+<label class="l">Linha 1<input id="p1" type="text" maxlength="18" autocomplete="off" value="NICO"></label><label class="l">Linha 2, se quiser<input id="p2" type="text" maxlength="18" autocomplete="off"></label><label class="l">Linha 3, se quiser<input id="p3" type="text" maxlength="18" autocomplete="off"></label><p id="pav" role="status" hidden></p></fieldset>
+<fieldset><legend>Letra</legend><div id="pfo"></div></fieldset>
+<fieldset><legend>Relevo e tamanho</legend><label class="l"><span>Relevo das letras: <b id="oh"></b></span><input id="ph" type="range" min="1.2" max="3.4" step=".2" value="2.6"></label><label class="l"><span>Altura das letras: <b id="os"></b></span><input id="ps" type="range" min="60" max="100" step="5" value="100"></label><label class="c"><input id="pe" type="checkbox" checked>Esticar o nome para encher a case</label><label class="c"><input id="pd" type="checkbox" checked>Nome dos dois lados</label></fieldset>
+<fieldset><legend>Aperto do isqueiro</legend><div class="sg" id="pft"><button type="button" data-t="175">17,5 mm, mais apertado</button><button type="button" data-t="176">17,6 mm, original</button></div></fieldset>
+<fieldset><legend>Cor na imagem</legend><div class="sg sw" id="pco"></div><small>Serve só para ver. Na impressão vale o filamento que estiver na impressora.</small></fieldset>
+<div class="bx"><button type="button" class="m" data-x="3mf" disabled>Baixar para imprimir (3MF)</button><button type="button" data-x="case" disabled>Só a case (STL)</button><button type="button" data-x="tampa" disabled>Só a tampa (STL)</button><small id="pin"></small></div>
+<fieldset><legend>Na impressão</legend><ol><li>Abra o 3MF no Anycubic Slicer Next. A case e a tampa já vêm em pé, sem suportes.</li><li>A impressora para na camada 14. Ponha 2 ímãs de 8 × 2 mm em cada peça, encostados à esquerda: o de trás com a marca para cima, o da frente para baixo.</li><li>Confirme que nenhum ímã passa da superfície e retome.</li></ol><small>O STL não leva a pausa. Para pôr os ímãs, use o 3MF.</small></fieldset></form></div></section>
+
 <main class="b"><div id="ls"></div><p id="no" hidden>Nenhuma peça com esse nome. Tente outra palavra ou escolha “Todos”.</p></main>
 <div id="msg" role="status" hidden></div>
+<script src="stl.js"></script>
+<script src="aba.js"></script>
 <script>{
 // projeto: [id, nome, peça da capa]; em cada peça, g = projeto e c = grupo dentro do projeto
-const G=[["chaveiros","Chaveiro O","chaveiro_o_2_faces"]];
-const I=[{"id":"chaveiro_o_2_faces","g":"chaveiros","n":"Preto e branco, O nas duas faces","f":"chaveiro_O_85mm_branco_2_faces.3mf","d":[87.2,31.6,5.0],"s":155208,"src":["arquivos/chaveiro_O_85mm_branco_2_faces.3mf"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
-{"id":"chaveiro_o_2_faces_placa","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_2_faces_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":582884,"src":["arquivos/chaveiro_O_2_faces_1_placa_preta.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
-{"id":"chaveiro_o_2_faces_branco","g":"chaveiros","n":"O branco das duas faces, cor 2","f":"chaveiro_O_2_faces_2_branco.stl","d":[81.4,25.3,5.0],"s":72884,"src":["arquivos/chaveiro_O_2_faces_2_branco.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
-{"id":"chaveiro_o_rapido","g":"chaveiros","n":"Preto e branco, O só na frente","f":"chaveiro_O_85mm_rapido.3mf","d":[87.2,31.6,5.0],"s":140574,"src":["arquivos/chaveiro_O_85mm_rapido.3mf"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
-{"id":"chaveiro_o_placa_preta","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_rapido_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":546484,"src":["arquivos/chaveiro_O_rapido_1_placa_preta.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
-{"id":"chaveiro_o_branco","g":"chaveiros","n":"O branco, cor 2","f":"chaveiro_O_rapido_2_o_branco.stl","d":[81.4,25.3,0.6],"s":36484,"src":["arquivos/chaveiro_O_rapido_2_o_branco.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
-{"id":"chaveiro_o_inteiro","g":"chaveiros","n":"Inteiro, uma cor","f":"chaveiro_O_rapido_inteiro_1_cor.stl","d":[87.2,31.6,5.0],"s":507584,"src":["arquivos/chaveiro_O_rapido_inteiro_1_cor.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Uma cor"}];
-for(const i of I)i.u=`imagens/${i.id}.webp`;
+const G=[["chaveiros","Chaveiro O","chaveiro_o_2_faces"],["magnetica","Case magnética","case_magnetica_apresentacao_cores"],["tabuleiros","Tabuleiros","tabuleiro_caramelo_lilas_verde_v2"],["caramelo","Cachorro Caramelo","meshy_ai_hydrant_hound_20261016_texture"],["clipper","Cases Clipper","hexclip_cp11_v2"],["cubo","Cubo de gelo","cubo_gelo_cubo_gelo_realista_oco"],["ia","Caixa de IA","projeto_caixa_ia_v2_caixa_ia_v2_base"],["hexapode","Robô hexápode","hexapode_stl_rosto_caixa"],["caixas","Caixas e organizadores","carteira_organizadora_base"],["incensario","Incensário","incensario_3d_incensario_completo"]];
+const I=[{"id":"chaveiro_o_2_faces","g":"chaveiros","n":"Preto e branco, O nas duas faces","f":"chaveiro_O_85mm_branco_2_faces.3mf","d":[87.2,31.6,5.0],"s":155208,"z":140643,"src":["f/113.bin"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_2_faces_placa","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_2_faces_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":582884,"z":582884,"src":["f/114.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_2_faces_branco","g":"chaveiros","n":"O branco das duas faces, cor 2","f":"chaveiro_O_2_faces_2_branco.stl","d":[81.4,25.3,5.0],"s":72884,"z":72884,"src":["f/115.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco nas duas faces"},
+{"id":"chaveiro_o_rapido","g":"chaveiros","n":"Preto e branco, O só na frente","f":"chaveiro_O_85mm_rapido.3mf","d":[87.2,31.6,5.0],"s":140574,"z":127205,"src":["f/109.bin"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_placa_preta","g":"chaveiros","n":"Placa preta, cor 1","f":"chaveiro_O_rapido_1_placa_preta.stl","d":[87.2,31.6,5.0],"s":546484,"z":546484,"src":["f/110.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_branco","g":"chaveiros","n":"O branco, cor 2","f":"chaveiro_O_rapido_2_o_branco.stl","d":[81.4,25.3,0.6],"s":36484,"z":36484,"src":["f/111.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Branco só na frente"},
+{"id":"chaveiro_o_inteiro","g":"chaveiros","n":"Inteiro, uma cor","f":"chaveiro_O_rapido_inteiro_1_cor.stl","d":[87.2,31.6,5.0],"s":507584,"z":507584,"src":["f/112.stl"],"x":0,"dup":"","t":"2026-12-27","c":"Uma cor"},
+{"id":"case_magnetica_mais_apertada","g":"magnetica","n":"Case e tampa, interior 17,5 mm, nico só por dentro","f":"case magnetica mais apertada.3mf","d":[83.6,44.7,68.8],"s":1752809,"z":1741759,"src":["f/108.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Para imprimir"},
+{"id":"case_magnetica_nico_interior","g":"magnetica","n":"Case e tampa, nico nas faces de união","f":"case magnetica nico interior.3mf","d":[83.6,44.7,68.8],"s":1759115,"z":1743192,"src":["f/104.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Para imprimir"},
+{"id":"case_magnetica_sem_furos","g":"magnetica","n":"Case e tampa, nico só por fora","f":"case magnetica sem furos.3mf","d":[83.6,44.7,68.8],"s":1744726,"z":1721452,"src":["f/105.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Para imprimir"},
+{"id":"case_magnetica_apresentacao_cores","g":"magnetica","n":"Case fechada com isqueiro, a cores","f":"case_magnetica_apresentacao_cores_v4.3mf","d":[29.2,24.7,96.8],"s":1727683,"z":1704387,"src":["f/106.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Apresentação"},
+{"id":"case_magnetica_apresentacao_stl","g":"magnetica","n":"Case fechada com isqueiro, sem cores","f":"case_magnetica_apresentacao_v5.stl","d":[29.2,24.7,96.8],"s":3980384,"z":3980384,"src":["f/107.stl"],"x":0,"dup":"","t":"2026-12-26","c":"Apresentação"},
+{"id":"tabuleiro_caramelo_lilas_verde_v2","g":"tabuleiros","n":"Caramelo lilás com verde, 4 cores","f":"caramelo_lilas_verde_v2.3mf","d":[160.0,220.0,30.0],"s":2414890,"z":2354473,"src":["f/89.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Caramelo, tabuleiro lilás"},
+{"id":"tabuleiro_teste_pausa_1_peca","g":"tabuleiros","n":"Teste da pausa, uma peça","f":"teste_pausa_1_peca.3mf","d":[48.0,34.0,3.0],"s":19278,"z":18722,"src":["f/98.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Testes da pausa"},
+{"id":"tabuleiro_teste_pausa_4_lugares","g":"tabuleiros","n":"Teste da pausa, 4 filamentos","f":"teste_pausa_4_lugares.3mf","d":[48.0,34.0,3.0],"s":18474,"z":17881,"src":["f/100.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Testes da pausa"},
+{"id":"tabuleiro_caramelo_vertical_6_cores_v2","g":"tabuleiros","n":"Caramelo preto na vertical, 6 cores","f":"caramelo_vertical_6_cores_v2.3mf","d":[160.0,220.0,30.0],"s":2966003,"z":2895517,"src":["f/91.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Caramelo, tabuleiro preto"},
+{"id":"tabuleiro_caramelo_vertical_v2","g":"tabuleiros","n":"Caramelo preto na vertical, 4 cores","f":"caramelo_vertical_v2.3mf","d":[160.0,220.0,30.0],"s":2707639,"z":2660825,"src":["f/92.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Caramelo, tabuleiro preto"},
+{"id":"tabuleiro_caramelo_6_cores_v2","g":"tabuleiros","n":"Caramelo preto na horizontal, 6 cores","f":"caramelo_6_cores_v2.3mf","d":[220.0,160.0,30.0],"s":2504007,"z":2450581,"src":["f/93.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Caramelo, tabuleiro preto"},
+{"id":"tabuleiro_caramelo_v2","g":"tabuleiros","n":"Caramelo preto na horizontal, 4 cores","f":"caramelo_v2.3mf","d":[220.0,160.0,30.0],"s":2442893,"z":2407455,"src":["f/94.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Caramelo, tabuleiro preto"},
+{"id":"tabuleiro_cbr_logotipo_v2","g":"tabuleiros","n":"CBR com logotipo, 3 cores","f":"CBR_logotipo_v2.3mf","d":[160.0,220.0,30.0],"s":474503,"z":461326,"src":["f/95.bin"],"x":0,"dup":"","t":"2026-12-26","c":"CBR"},
+{"id":"tabuleiro_cbr_v2","g":"tabuleiros","n":"CBR liso, 1 cor","f":"CBR_v2.3mf","d":[160.0,220.0,30.0],"s":204054,"z":202711,"src":["f/96.bin"],"x":0,"dup":"","t":"2026-12-26","c":"CBR"},
+{"id":"caramelo_desmontado_40cm","g":"caramelo","n":"Caramelo desmontado, 40 cm","f":"caramelo desmontado 40cm.stl","d":[509.6000061035156,507.3999938964844,400.0],"s":40526984,"z":3718869,"src":["f/9.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
+{"id":"caramelo_desmontado_25cm","g":"caramelo","n":"Caramelo desmontado, 25 cm","f":"caramelo desmontado 25cm.stl","d":[318.5,317.1000061035156,250.0],"s":40526984,"z":3721484,"src":["f/8.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
+{"id":"caramelo_desmontado_10cm","g":"caramelo","n":"Caramelo desmontado, 10 cm","f":"caramelo desmontado 10cm.stl","d":[127.4000015258789,126.80000305175781,100.0],"s":40526984,"z":3718868,"src":["f/10.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
+{"id":"meshy_ai_hydrant_hound_20261021_part_segmentation_split","g":"caramelo","n":"Cachorro no hidrante, separado em peças","f":"Meshy_AI_Hydrant_Hound_20261021_part-segmentation_split.stl","d":[185.89999389648438,113.4000015258789,300.0],"s":40526984,"z":3299172,"src":["f/12.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
+{"id":"meshy_ai_hydrant_hound_20261016_texture","g":"caramelo","n":"Cachorro no hidrante, inteiro","f":"Meshy_AI_Hydrant_Hound_20261016_texture.stl","d":[154.89999389648438,94.5,250.0],"s":38534884,"z":3274516,"src":["f/13.bin"],"x":0,"dup":"","t":"2026-10-21","c":"Cachorro no hidrante"},
+{"id":"cachorrinho","g":"caramelo","n":"Cachorrinho em peças","f":"cachorrinho.stl","d":[978.0,494.6000061035156,163.6999969482422],"s":50995684,"z":4040429,"src":["f/6.bin"],"x":1,"dup":"","t":"2026-10-25","c":"Cachorro em peças"},
+{"id":"pernas","g":"caramelo","n":"Peças com pernas separadas","f":"pernas.stl","d":[533.2000122070312,531.5,163.6999969482422],"s":44255884,"z":3453263,"src":["f/11.bin"],"x":1,"dup":"","t":"2026-10-24","c":"Cachorro em peças"},
+{"id":"base_calcada_sp_caramelo_topo_preto","g":"caramelo","n":"Mosaico preto","f":"base_calcada_sp_caramelo_topo_preto.stl","d":[240.0,135.0,1.0],"s":296084,"z":296084,"src":["f/54.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"base_calcada_sp_caramelo_topo_branco","g":"caramelo","n":"Mosaico branco","f":"base_calcada_sp_caramelo_topo_branco.stl","d":[240.0,135.0,1.0],"s":267084,"z":267084,"src":["f/55.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"base_calcada_sp_caramelo_guia_meio_fio_cinza","g":"caramelo","n":"Meio-fio cinza","f":"base_calcada_sp_caramelo_guia_meio_fio_cinza.stl","d":[240.0,25.0,8.0],"s":884,"z":884,"src":["f/73.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"base_calcada_sp_caramelo_calcada_corpo","g":"caramelo","n":"Corpo da calçada","f":"base_calcada_sp_caramelo_calcada_corpo.stl","d":[240.0,135.0,11.0],"s":474284,"z":474284,"src":["f/44.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"base_calcada_sp_caramelo_guia_base_preta","g":"caramelo","n":"Base preta da guia","f":"base_calcada_sp_caramelo_guia_base_preta.stl","d":[240.0,25.0,4.0],"s":1484,"z":1484,"src":["f/72.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"base_calcada_sp_caramelo_asfalto","g":"caramelo","n":"Asfalto","f":"base_calcada_sp_caramelo_asfalto.stl","d":[240.0,20.0,4.0],"s":1484,"z":1484,"src":["f/71.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Base de calçada São Paulo"},
+{"id":"hidrante_pote_hidrante_tampa","g":"caramelo","n":"Pote hidrante, tampa","f":"hidrante_tampa.stl","d":[64.4000015258789,64.5999984741211,36.099998474121094],"s":4821584,"z":560972,"src":["f/41.bin"],"x":0,"dup":"","t":"2026-11-11","c":"Pote hidrante"},
+{"id":"hidrante_pote_hidrante_corpo","g":"caramelo","n":"Pote hidrante, corpo","f":"hidrante_corpo.stl","d":[79.9000015258789,83.69999694824219,135.5],"s":9109184,"z":1090259,"src":["f/30.bin"],"x":0,"dup":"","t":"2026-11-11","c":"Pote hidrante"},
+{"id":"tampa_caramelo","g":"caramelo","n":"Tampa com relevo","f":"tampa_caramelo.stl","d":[28.0,99.80000305175781,5.300000190734863],"s":8395984,"z":323818,"src":["f/52.bin"],"x":0,"dup":"","t":"2026-11-11","c":"Caixa e tampas"},
+{"id":"caixa_caramelo_v2","g":"caramelo","n":"Caixa v2, tampa com relevo","f":"caixa_caramelo_v2.stl","d":[92.4000015258789,100.0,13.0],"s":8398184,"z":324112,"src":["f/51.bin"],"x":0,"dup":"","t":"2026-11-11","c":"Caixa e tampas"},
+{"id":"caixa_caramelo","g":"caramelo","n":"Caixa com tampa lisa","f":"caixa caramelo.stl","d":[92.4000015258789,100.0,13.0],"s":2884,"z":2884,"src":["f/70.stl"],"x":0,"dup":"","t":"2026-11-11","c":"Caixa e tampas"},
+{"id":"relevo_peca_unica_2","g":"caramelo","n":"Medalhão Caramelo do Brasil","f":"relevo-peca-unica 2.stl","d":[60.0,68.5,3.5999999046325684],"s":1891684,"z":190082,"src":["f/56.bin"],"x":0,"dup":"","t":"2026-10-14","c":"Medalhão"},
+{"id":"hexclip_cp11_v2","g":"clipper","n":"Hexclip CP11 v2","f":"hexclip_CP11_v2.stl","d":[34.0,26.700000762939453,68.80000305175781],"s":3632384,"z":381569,"src":["f/48.bin"],"x":0,"dup":"hexclip_CP11_v3.stl","t":"2026-12-25","c":"Hexclip"},
+{"id":"hexclip","g":"clipper","n":"Hexclip, duas capas e placa","f":"hexclip.stl","d":[354.0,50.400001525878906,68.80000305175781],"s":7851484,"z":764603,"src":["f/37.bin"],"x":1,"dup":"","t":"2026-12-24","c":"Hexclip"},
+{"id":"hexclip_sem_placa","g":"clipper","n":"Hexclip sem placa","f":"hexclip sem placa.stl","d":[34.0,26.700000762939453,68.80000305175781],"s":3730584,"z":357066,"src":["f/50.bin"],"x":0,"dup":"","t":"2026-12-24","c":"Hexclip"},
+{"id":"hexclip_cp11_16_5mm","g":"clipper","n":"Hexclip CP11, furo 16,5 mm","f":"hexclip_CP11_16-5mm.stl","d":[34.0,26.700000762939453,68.80000305175781],"s":3584684,"z":375540,"src":["f/49.bin"],"x":0,"dup":"","t":"2026-12-24","c":"Hexclip"},
+{"id":"hexaclip_pronto","g":"clipper","n":"Hexaclip pronto","f":"hexaclip_pronto.stl","d":[31.299999237060547,26.600000381469727,68.80000305175781],"s":414584,"z":414584,"src":["f/46.stl"],"x":0,"dup":"","t":"2026-12-24","c":"Hexclip"},
+{"id":"capa_clipper_cp11","g":"clipper","n":"Capa CP11 lisa com textura","f":"capa_clipper_cp11.stl","d":[20.0,20.0,60.0],"s":9889284,"z":1027275,"src":["f/31.bin"],"x":0,"dup":"","t":"2026-12-24","c":"Outras capas"},
+{"id":"clipper_capa_bolinhas_argola","g":"clipper","n":"Capa de bolinhas com argola","f":"clipper_capa_bolinhas_argola.stl","d":[31.0,37.900001525878906,64.4000015258789],"s":5302384,"z":567843,"src":["f/40.bin"],"x":0,"dup":"","t":"2026-10-25","c":"Outras capas"},
+{"id":"clipper_capa_bolinhas","g":"clipper","n":"Capa de bolinhas","f":"clipper_capa_bolinhas.stl","d":[31.100000381469727,31.0,64.4000015258789],"s":5226584,"z":555236,"src":["f/42.bin"],"x":0,"dup":"","t":"2026-10-25","c":"Outras capas"},
+{"id":"molde_interior_clipper_17_6mm_firme","g":"clipper","n":"Molde interior firme, 17,6 mm","f":"molde_interior_clipper_17-6mm_firme.stl","d":[23.700000762939453,19.5,74.80000305175781],"s":423084,"z":423084,"src":["f/45.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Molde interior e testes"},
+{"id":"teste_encaixe_12mm","g":"clipper","n":"Teste de encaixe, 12 mm","f":"teste_encaixe_12mm.stl","d":[31.299999237060547,26.700000762939453,12.0],"s":154284,"z":154284,"src":["f/60.stl"],"x":0,"dup":"","t":"2026-12-24","c":"Molde interior e testes"},
+{"id":"teste_3_furos","g":"clipper","n":"Teste de 3 furos","f":"teste_3_furos.stl","d":[82.0,32.0,8.0],"s":183484,"z":183484,"src":["f/58.stl"],"x":0,"dup":"","t":"2026-12-24","c":"Molde interior e testes"},
+{"id":"cubo_gelo_cubo_teto_suporte_so_peca","g":"cubo","n":"Teto novo, só a peça","f":"cubo_teto_suporte_so_peca.stl","d":[37.70000076293945,37.20000076293945,37.099998474121094],"s":10824384,"z":1535860,"src":["f/26.bin"],"x":0,"dup":"","t":"2026-11-16","c":"Teto novo"},
+{"id":"cubo_gelo_cubo_teto_suporte","g":"cubo","n":"Teto novo, peça e suporte","f":"cubo_teto_suporte.stl","d":[42.400001525878906,37.20000076293945,40.099998474121094],"s":28186684,"z":2179844,"src":["f/26.bin","f/38.bin"],"x":0,"dup":"","t":"2026-11-16","c":"Teto novo"},
+{"id":"cubo_gelo_cubo_furo_suporte_so_peca","g":"cubo","n":"Com furo, só a peça","f":"cubo_furo_suporte_so_peca.stl","d":[37.70000076293945,37.20000076293945,37.099998474121094],"s":10847284,"z":1538653,"src":["f/25.bin"],"x":0,"dup":"","t":"2026-11-15","c":"Com furo"},
+{"id":"cubo_gelo_cubo_furo_suporte","g":"cubo","n":"Com furo, peça e suporte","f":"cubo_furo_suporte.stl","d":[42.400001525878906,37.20000076293945,40.099998474121094],"s":28209584,"z":2182637,"src":["f/25.bin","f/38.bin"],"x":0,"dup":"","t":"2026-11-15","c":"Com furo"},
+{"id":"cubo_gelo_cubo_rapido_suporte_so_suporte","g":"cubo","n":"Rápido, só o suporte","f":"cubo_rapido_suporte_so_suporte.stl","d":[41.20000076293945,32.79999923706055,2.799999952316284],"s":17362384,"z":643984,"src":["f/38.bin"],"x":0,"dup":"cubo_furo_suporte_so_suporte.stl e cubo_teto_suporte_so_suporte.stl","t":"2026-11-14","c":"Rápido"},
+{"id":"cubo_gelo_cubo_rapido_suporte","g":"cubo","n":"Rápido, peça e suporte","f":"cubo_rapido_suporte.stl","d":[42.400001525878906,37.20000076293945,40.099998474121094],"s":28305984,"z":2196481,"src":["f/24.bin","f/38.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Rápido"},
+{"id":"cubo_gelo_cubo_gelo_realista_oco_suporte_so_suporte","g":"cubo","n":"Realista inclinado, só o suporte","f":"cubo_gelo_realista_oco_suporte_so_suporte.stl","d":[24.0,21.0,12.600000381469727],"s":39382184,"z":3173725,"src":["f/15.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista inclinado"},
+{"id":"cubo_gelo_cubo_gelo_realista_oco_suporte","g":"cubo","n":"Realista inclinado, peça e suporte","f":"cubo_gelo_realista_oco_suporte.stl","d":[32.29999923706055,24.600000381469727,32.29999923706055],"s":57580484,"z":5552378,"src":["f/17.bin","f/15.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista inclinado"},
+{"id":"cubo_gelo_cubo_gelo_realista_oco","g":"cubo","n":"Realista inclinado, oco","f":"cubo_gelo_realista_oco.stl","d":[32.29999923706055,24.600000381469727,32.29999923706055],"s":18198384,"z":2378653,"src":["f/17.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista inclinado"},
+{"id":"cubo_gelo_cubo_gelo_horizontal_suporte_so_suporte","g":"cubo","n":"Realista horizontal, só o suporte","f":"cubo_gelo_horizontal_suporte_so_suporte.stl","d":[29.200000762939453,22.0,3.0999999046325684],"s":6100484,"z":631217,"src":["f/39.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista horizontal"},
+{"id":"cubo_gelo_cubo_gelo_horizontal_suporte_so_peca","g":"cubo","n":"Realista horizontal, só a peça","f":"cubo_gelo_horizontal_suporte_so_peca.stl","d":[24.899999618530273,24.600000381469727,24.700000762939453],"s":15726884,"z":2171708,"src":["f/19.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista horizontal"},
+{"id":"cubo_gelo_cubo_gelo_horizontal_suporte","g":"cubo","n":"Realista horizontal, peça e suporte","f":"cubo_gelo_horizontal_suporte.stl","d":[30.0,24.600000381469727,27.700000762939453],"s":21827284,"z":2802925,"src":["f/19.bin","f/39.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista horizontal"},
+{"id":"cubo_gelo_cubo_gelo_horizontal_oco","g":"cubo","n":"Realista horizontal, oco","f":"cubo_gelo_horizontal_oco.stl","d":[24.899999618530273,24.600000381469727,24.700000762939453],"s":15726884,"z":2181275,"src":["f/18.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Realista horizontal"},
+{"id":"cubo_gelo_cubo_pote_suporte_so_suporte","g":"cubo","n":"Pote, só o suporte","f":"cubo_pote_suporte_so_suporte.stl","d":[43.599998474121094,35.599998474121094,3.700000047683716],"s":20657384,"z":960522,"src":["f/32.bin"],"x":0,"dup":"cubo_guias_suporte_so_suporte.stl","t":"2026-11-14","c":"Pote"},
+{"id":"cubo_gelo_cubo_pote_suporte_so_peca","g":"cubo","n":"Pote, só a peça","f":"cubo_pote_suporte_so_peca.stl","d":[40.0,39.400001525878906,39.5],"s":14077484,"z":1987791,"src":["f/21.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Pote"},
+{"id":"cubo_gelo_cubo_pote_suporte","g":"cubo","n":"Pote, peça e suporte","f":"cubo_pote_suporte.stl","d":[44.79999923706055,39.400001525878906,42.5],"s":34734784,"z":2948313,"src":["f/21.bin","f/32.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Pote"},
+{"id":"cubo_gelo_cubo_liso_pote_suporte_so_suporte","g":"cubo","n":"Pote liso, só o suporte","f":"cubo_liso_pote_suporte_so_suporte.stl","d":[42.0,36.400001525878906,3.5999999046325684],"s":21371784,"z":1493003,"src":["f/27.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Pote liso"},
+{"id":"cubo_gelo_cubo_liso_pote_suporte_so_peca","g":"cubo","n":"Pote liso, só a peça","f":"cubo_liso_pote_suporte_so_peca.stl","d":[40.20000076293945,40.29999923706055,39.20000076293945],"s":9020384,"z":1247216,"src":["f/28.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Pote liso"},
+{"id":"cubo_gelo_cubo_liso_pote_suporte","g":"cubo","n":"Pote liso, peça e suporte","f":"cubo_liso_pote_suporte.stl","d":[44.0,40.29999923706055,42.20000076293945],"s":30392084,"z":2740219,"src":["f/28.bin","f/27.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Pote liso"},
+{"id":"cubo_gelo_cubo_fino_suporte_so_suporte","g":"cubo","n":"Fino, só o suporte","f":"cubo_fino_suporte_so_suporte.stl","d":[41.20000076293945,33.599998474121094,3.5],"s":18649084,"z":868237,"src":["f/35.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Fino"},
+{"id":"cubo_gelo_cubo_fino_suporte_so_peca","g":"cubo","n":"Fino, só a peça","f":"cubo_fino_suporte_so_peca.stl","d":[37.70000076293945,37.20000076293945,37.099998474121094],"s":10943684,"z":1552497,"src":["f/24.bin"],"x":0,"dup":"cubo_rapido_suporte_so_peca.stl","t":"2026-11-14","c":"Fino"},
+{"id":"cubo_gelo_cubo_fino_suporte","g":"cubo","n":"Fino, peça e suporte","f":"cubo_fino_suporte.stl","d":[42.400001525878906,37.20000076293945,40.099998474121094],"s":29592684,"z":2420734,"src":["f/24.bin","f/35.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Fino"},
+{"id":"cubo_gelo_cubo_gelo_v2","g":"cubo","n":"Cubo simples v2","f":"cubo_gelo_v2.stl","d":[30.0,30.0,30.0],"s":103884,"z":103884,"src":["f/65.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Cubo simples"},
+{"id":"cubo_gelo_cubo_gelo_oco_furo","g":"cubo","n":"Cubo simples oco com furo","f":"cubo_gelo_oco_furo.stl","d":[30.0,30.0,30.0],"s":36784,"z":36784,"src":["f/68.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Cubo simples"},
+{"id":"cubo_gelo_cubo_gelo_oco","g":"cubo","n":"Cubo simples oco","f":"cubo_gelo_oco.stl","d":[30.0,30.0,30.0],"s":30184,"z":30184,"src":["f/69.stl"],"x":0,"dup":"","t":"2026-11-14","c":"Cubo simples"},
+{"id":"cubo_gelo_cubo_guias_suporte_so_peca","g":"cubo","n":"Com guias, só a peça","f":"cubo_guias_suporte_so_peca.stl","d":[40.0,39.400001525878906,39.5],"s":14367284,"z":2037679,"src":["f/20.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Com guias"},
+{"id":"cubo_gelo_cubo_guias_suporte","g":"cubo","n":"Com guias, peça e suporte","f":"cubo_guias_suporte.stl","d":[44.79999923706055,39.400001525878906,42.5],"s":35024584,"z":2998201,"src":["f/20.bin","f/32.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Com guias"},
+{"id":"cubo_gelo_cubo_alto_suporte_so_suporte","g":"cubo","n":"Alto, só o suporte","f":"cubo_alto_suporte_so_suporte.stl","d":[41.20000076293945,33.599998474121094,3.5],"s":18650784,"z":876689,"src":["f/34.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Alto"},
+{"id":"cubo_gelo_cubo_alto_suporte_so_peca","g":"cubo","n":"Alto, só a peça","f":"cubo_alto_suporte_so_peca.stl","d":[37.70000076293945,37.20000076293945,37.099998474121094],"s":11026384,"z":1562356,"src":["f/23.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Alto"},
+{"id":"cubo_gelo_cubo_alto_suporte","g":"cubo","n":"Alto, peça e suporte","f":"cubo_alto_suporte.stl","d":[42.400001525878906,37.20000076293945,40.099998474121094],"s":29677084,"z":2439045,"src":["f/23.bin","f/34.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Alto"},
+{"id":"cubo_gelo_cubo_ajustado_suporte_so_suporte","g":"cubo","n":"Ajustado, só o suporte","f":"cubo_ajustado_suporte_so_suporte.stl","d":[42.0,34.79999923706055,3.5999999046325684],"s":19694284,"z":930420,"src":["f/33.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Ajustado"},
+{"id":"cubo_gelo_cubo_ajustado_suporte_so_peca","g":"cubo","n":"Ajustado, só a peça","f":"cubo_ajustado_suporte_so_peca.stl","d":[37.70000076293945,37.20000076293945,22.100000381469727],"s":8101284,"z":1160202,"src":["f/29.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Ajustado"},
+{"id":"cubo_gelo_cubo_ajustado_suporte","g":"cubo","n":"Ajustado, peça e suporte","f":"cubo_ajustado_suporte.stl","d":[42.79999923706055,37.20000076293945,25.100000381469727],"s":27795484,"z":2090622,"src":["f/29.bin","f/33.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Ajustado"},
+{"id":"cubo_gelo_cubo_ajustado_base","g":"cubo","n":"Ajustado, base","f":"cubo_ajustado_base.stl","d":[37.70000076293945,37.20000076293945,22.100000381469727],"s":27527884,"z":3828030,"src":["f/7.bin"],"x":0,"dup":"","t":"2026-11-14","c":"Ajustado"},
+{"id":"projeto_caixa_ia_v2_caixa_ia_v2_tampa","g":"ia","n":"Tampa v2","f":"caixa_ia_v2_tampa.stl","d":[210.0,174.0,10.5],"s":174484,"z":174484,"src":["f/59.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Caixa v2"},
+{"id":"projeto_caixa_ia_v2_caixa_ia_v2_suporte_pir","g":"ia","n":"Suporte do sensor PIR v2","f":"caixa_ia_v2_suporte_pir.stl","d":[42.0,32.0,2.4000000953674316],"s":106469,"z":106469,"src":["f/64.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Caixa v2"},
+{"id":"projeto_caixa_ia_v2_caixa_ia_v2_retentor_ecra","g":"ia","n":"Retentor da tela v2","f":"caixa_ia_v2_retentor_ecra.stl","d":[102.0,69.0,2.4000000953674316],"s":135299,"z":135299,"src":["f/61.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Caixa v2"},
+{"id":"projeto_caixa_ia_v2_caixa_ia_v2_base","g":"ia","n":"Base v2","f":"caixa_ia_v2_base.stl","d":[210.0,174.0,108.0],"s":1742731,"z":1742731,"src":["f/22.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Caixa v2"},
+{"id":"hexapode_stl_suporte_eletronica_hexapode","g":"hexapode","n":"Suporte da eletrônica","f":"suporte-eletronica-hexapode.stl","d":[117.4000015258789,110.0,9.0],"s":313384,"z":313384,"src":["f/53.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Rosto e suportes"},
+{"id":"hexapode_stl_rosto_suporte","g":"hexapode","n":"Rosto, suporte","f":"rosto-suporte.stl","d":[60.5,26.5,33.29999923706055],"s":64684,"z":64684,"src":["f/66.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Rosto e suportes"},
+{"id":"hexapode_stl_rosto_caixa","g":"hexapode","n":"Rosto, caixa da tela","f":"rosto-caixa.stl","d":[65.4000015258789,37.099998474121094,39.400001525878906],"s":44084,"z":44084,"src":["f/67.stl"],"x":0,"dup":"","t":"2026-12-25","c":"Rosto e suportes"},
+{"id":"carteira_organizadora_tampa","g":"caixas","n":"Carteira organizadora, tampa","f":"carteira-organizadora_tampa.stl","d":[62.0,54.0,6.5],"s":116874,"z":116874,"src":["f/63.stl"],"x":0,"dup":"","t":"2026-11-11","c":"Carteira organizadora"},
+{"id":"carteira_organizadora_base","g":"caixas","n":"Carteira organizadora, base","f":"carteira-organizadora_base.stl","d":[136.0,155.0,25.0],"s":494516,"z":494516,"src":["f/43.stl"],"x":0,"dup":"","t":"2026-11-11","c":"Carteira organizadora"},
+{"id":"carteira_organizadora_bandeja","g":"caixas","n":"Carteira organizadora, bandeja","f":"carteira-organizadora_bandeja.stl","d":[136.0,155.0,25.0],"s":410064,"z":410064,"src":["f/47.stl"],"x":0,"dup":"","t":"2026-11-11","c":"Carteira organizadora"},
+{"id":"caixa_bandeja_base","g":"caixas","n":"Caixa-bandeja, base","f":"caixa-bandeja_base.stl","d":[125.0,190.0,25.0],"s":185984,"z":185984,"src":["f/57.stl"],"x":0,"dup":"","t":"2026-10-28","c":"Caixa-bandeja"},
+{"id":"caixa_bandeja_bandeja","g":"caixas","n":"Caixa-bandeja, bandeja","f":"caixa-bandeja_bandeja.stl","d":[125.0,190.0,25.0],"s":118884,"z":118884,"src":["f/62.stl"],"x":0,"dup":"","t":"2026-10-28","c":"Caixa-bandeja"},
+{"id":"incensario_3d_porta_traseira","g":"incensario","n":"Porta traseira","f":"incensario_3d_porta_traseira.stl","d":[34.79999923706055,14.600000381469727,35.79999923706055],"s":18671884,"z":776447,"src":["f/36.bin"],"x":0,"dup":"","t":"2026-10-26","c":"Peças"},
+{"id":"incensario_3d_corpo","g":"incensario","n":"Corpo","f":"incensario_3d_corpo.stl","d":[87.80000305175781,60.099998474121094,165.1999969482422],"s":29207284,"z":2569025,"src":["f/16.bin"],"x":0,"dup":"","t":"2026-10-26","c":"Peças"},
+{"id":"incensario_3d_incensario_completo","g":"incensario","n":"Completo, corpo e porta","f":"incensario_3d_incensario_completo.stl","d":[133.60000610351562,60.099998474121094,165.1999969482422],"s":47879084,"z":3269939,"src":["f/14.bin"],"x":0,"dup":"","t":"2026-10-26","c":"Peças"}];
 const $=i=>document.getElementById(i),ls=$('ls'),q=$('q');
 const nf=(x,d)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
 const size=b=>b<1e6?nf(Math.max(1,b/1e3),0)+' kB':nf(b/1e6,1)+' MB';
@@ -82,7 +205,7 @@ for(const i of I)i.k=norm(i.n+' '+i.f+' '+name[i.g]+' '+i.c+' '+i.dup);
 let gone=new Set,ask='';try{gone=new Set(JSON.parse(localStorage.stlrem||'[]'))}catch(e){}
 const live=()=>I.filter(i=>!gone.has(i.g)),shown=()=>G.filter(g=>!gone.has(g[0]));
 const rmv=k=>ask===k?`<div class="ask" role="group" aria-label="Confirmar remoção"><p>Remover ${name[k]}? Dá para repor depois.</p><div><button class="rm ok" data-y="${k}">Remover</button><button class="rm" data-n="${k}">Cancelar</button></div></div>`:`<button class="rm" data-r="${k}" aria-label="Remover o projeto ${name[k]}">Remover</button>`;
-const route=()=>{const h=location.hash.slice(1);cur=h==='favoritos'?'fav':h==='removidos'?'rem':name[h]&&!gone.has(h)?h:'';ask=''};
+const route=()=>{const h=location.hash.slice(1);cur=h==='favoritos'?'fav':h==='removidos'?'rem':h==='personalizar'?'pz':name[h]&&!gone.has(h)?h:'';ask=''};
 try{q.value=sessionStorage.stlq||''}catch(e){}
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg>';
 const kind=i=>i.f.endsWith('.3mf')?'Baixar 3MF':'Baixar STL';
@@ -105,18 +228,29 @@ function draw(){
  const w=norm(q.value).split(/\s+/).filter(Boolean),find=w.length>0;
  const hit=find?live().filter(i=>w.every(x=>i.k.includes(x))):cur==='fav'?live().filter(i=>fav.has(i.id)):null;
  document.querySelector('header').hidden=find||!!cur;
- ls.innerHTML=hit?(cur==='fav'&&!find?'<div class="hd"><h2>Favoritos</h2></div>':'')+list(hit):cur==='rem'?'<div class="hd"><h2>Removidos</h2><p>Estes projetos não aparecem na biblioteca. Toque em Repor para os trazer de volta.</p></div>'+home(G.filter(g=>gone.has(g[0])),1):cur?project(cur):shown().length?home(shown()):'<div class="hd"><p>Todos os projetos foram removidos. Abra Removidos para os repor.</p></div>';
+ ls.innerHTML=hit?(cur==='fav'&&!find?'<div class="hd"><h2>Favoritos</h2></div>':'')+list(hit):cur==='pz'?'':cur==='rem'?'<div class="hd"><h2>Removidos</h2><p>Estes projetos não aparecem na biblioteca. Toque em Repor para os trazer de volta.</p></div>'+home(G.filter(g=>gone.has(g[0])),1):cur?project(cur):shown().length?home(shown()):'<div class="hd"><p>Todos os projetos foram removidos. Abra Removidos para os repor.</p></div>';
  $('tot').textContent=num(live().length)+' em '+shown().length+(shown().length===1?' projeto':' projetos')+'. Abra um projeto para ver todas as peças.';
- 
+ const pz=!find&&cur==='pz';$('pz').hidden=!pz;if(pz)startPz();
  $('no').hidden=!hit||hit.length>0;$('no').textContent=find?'Nenhuma peça com esse nome. Tente outra palavra.':'Ainda não há favoritos. Toque na estrela de uma peça para a pôr aqui.';
- $('ch').innerHTML=[['','Projetos'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos']]:[])].map(([k,n])=>{const on=!find&&(k?cur===k:!cur);return`<button data-c="${k}" aria-pressed="${on}"${k==='fav'?' class="fv"':''}>${k==='fav'?star:!k&&name[cur]&&!find?'← ':''}${n}${k==='rem'?' ('+gone.size+')':''}</button>`}).join('');
+ $('ch').innerHTML=[['','Projetos'],['pz','Personalizar'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos']]:[])].map(([k,n])=>{const on=!find&&(k?cur===k:!cur);return`<button data-c="${k}" aria-pressed="${on}"${k==='fav'?' class="fv"':''}>${k==='fav'?star:!k&&name[cur]&&!find?'← ':''}${n}${k==='rem'?' ('+gone.size+')':''}</button>`}).join('');
  try{sessionStorage.stlq=q.value}catch(e){}
 }
-const go=k=>{q.value='';const h=k==='fav'?'favoritos':k==='rem'?'removidos':k;if(location.hash.slice(1)===h){route();draw()}else location.hash=h;scrollTo(0,0)};
+const go=k=>{q.value='';const h=k==='fav'?'favoritos':k==='rem'?'removidos':k==='pz'?'personalizar':k;if(location.hash.slice(1)===h){route();draw()}else location.hash=h;scrollTo(0,0)};
 addEventListener('hashchange',()=>{route();draw();scrollTo(0,0)});
 let tm;const say=(t)=>{const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,7000)};
-// download: ligação direta ao arquivo na pasta "arquivos"
-function get(b){const i=byId[b.dataset.id],a=document.createElement('a');a.href=i.src[0];a.download=i.f;document.body.append(a);a.click();a.remove()}
+const save=(n,d)=>{const a=document.createElement('a'),u=URL.createObjectURL(d instanceof Blob?d:new Blob([d]));a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+let busy=false;
+async function get(b){
+ if(busy)return say('Espere o download atual terminar.');
+ const i=I.find(x=>x.id===b.dataset.id),t=b.querySelector('b'),bar=b.querySelector('i');busy=true;b.disabled=true;t.textContent='Preparando';
+ try{
+  let n=0;const prog=c=>{n+=c;const p=Math.min(100,Math.round(n/i.z*100));bar.style.width=p+'%';t.textContent='Preparando '+p+'%'};
+  const blob=i.f.endsWith('.3mf')?new Blob([await STL.gunzip(await STL.bytes(i.src[0],prog))]):await STL.build(i.src,prog);
+  save(i.f,blob);
+ }catch(e){
+  say('Não consegui baixar. Verifique a conexão e tente de novo.');
+ }finally{busy=false;b.disabled=false;t.textContent=kind(i);bar.style.width=0}
+}
 // favoritos: guardados neste navegador
 const keep=()=>{try{localStorage.stlfav=JSON.stringify([...fav]);localStorage.stlrem=JSON.stringify([...gone])}catch(e){}};
 const paint=()=>{if(cur==='fav')draw();else for(const b of document.querySelectorAll('[data-f]')){b.setAttribute('aria-pressed',fav.has(b.dataset.f));b.setAttribute('aria-label',lab(I.find(i=>i.id===b.dataset.f)))}};
@@ -130,6 +264,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.n){const k=b.dataset.n;ask='';draw();return focus(`[data-r="${k}"]`)}
  if(b.dataset.y)return drop(b.dataset.y,true);if(b.dataset.b)return drop(b.dataset.b,false);
  if(b.dataset.id)return get(b);if(b.dataset.p)return go(b.dataset.p);if(b.dataset.c!==undefined)go(b.dataset.c)});
+globalThis.siteSave=async(n,d)=>save(n,d);
 route();
 q.addEventListener('input',draw);draw();
+// miniaturas: um único arquivo com todas, por id
+fetch('miniaturas.json').then(r=>r.json()).then(m=>{for(const i of I)i.u=m[i.id];
+ for(const e of document.querySelectorAll('[data-t]'))e.src=m[e.dataset.t]}).catch(()=>say('As miniaturas não carregaram. Recarregue a página.'));
 }</script></body></html>

@@ -1,6 +1,6 @@
 # Biblioteca STL do Nico
 
-Site com 118 arquivos STL e 3MF para baixar e mais 41 peças só para ver em 3D, em 33 projetos e 6 categorias: Cases de isqueiro, Tabuleiros, Figuras, Decoração, Úteis, Eletrônica e robôs.
+Site com 121 arquivos STL e 3MF para baixar e mais 41 peças só para ver em 3D, em 33 projetos e 6 categorias: Cases de isqueiro, Tabuleiros, Figuras, Decoração, Úteis, Eletrônica e robôs.
 
 - `index.html`: o site. As listas `G` (projetos: id, nome, peça da capa, categoria) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.

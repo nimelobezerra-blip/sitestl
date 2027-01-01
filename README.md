@@ -1,10 +1,10 @@
 # Biblioteca STL do Nico
 
-Site com 111 arquivos STL e 3MF para baixar e mais 48 peças só com imagem, em 25 projetos: Expositor de ovos, Ovo oco com pausa, Chaveiro O, Case Venom, Case Polvo, Case Voronoi, Case Biomórfica, Case Rosebud, Case Skull n Roses, Case Cobras, Case Cogumelo, Case Leaf Vein, Case magnética, Tabuleiro Caramelo, Tabuleiro CBR, Tabuleiro Folha, Cachorro Caramelo, Cases Clipper, Cubo de gelo, Caixa de IA, Robô hexápode, Caixas e organizadores, Incensário, Busto do Snoop, Patinhos.
+Site com 110 arquivos STL e 3MF para baixar e mais 41 peças só com imagem, em 32 projetos e 6 categorias: Cases de isqueiro, Tabuleiros, Figuras, Decoração, Úteis, Eletrônica e robôs.
 
-- `index.html`: o site. As listas `G` (projetos) e `I` (peças) ficam no script do fim da página.
+- `index.html`: o site. As listas `G` (projetos: id, nome, peça da capa, categoria) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.
-- `ver3d.js` e `malha.js`: o visualizador 3D, no topo e na janela de cada peça. As peças só com imagem não abrem em 3D.
+- `ver3d.js` e `malha.js`: o visualizador 3D, no topo e na página de cada peça. As peças só com imagem não abrem em 3D.
 - `aba.js`, `personalizar.js`, `trabalho.js` e `p/`: a aba Personalizar, com a case simples (só com o nome) e a case com tampa magnética.
 - `miniaturas.json`: as miniaturas, por `id` da peça.
 

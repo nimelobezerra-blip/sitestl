@@ -1,65 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biblioteca STL do Nico</title>
-<meta name="description" content="Biblioteca de arquivos STL e 3MF para impressão 3D, com miniatura, medidas, visualizador 3D e download de cada peça.">
+<meta name="description" content="Biblioteca de arquivos STL e 3MF para impressão 3D, por categorias. Cada peça tem página própria com visualizador 3D, medidas e download.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#14161c,#f2f3f7);--soft:light-dark(#555b6b,#b3b8c6);--tile:light-dark(#eceef4,#262a35);--rule:light-dark(#d5d9e4,#373c4a);--blue:#1b3fd8;--act:light-dark(#1b3fd8,#a9baff);--on:light-dark(#fff,#14161c);--bad:light-dark(#b3261e,#ffb4ab)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:140px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 .b{padding-inline:max(16px,calc((100vw - 1240px)/2))}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--act)}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* botões: uma só altura e sempre com o texto ao centro */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 18px;border:2px solid transparent;border-radius:22px;background:var(--tile);color:var(--ink);font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
+.bt:hover{border-color:var(--act)}.bt[aria-pressed=true],.bt.m{background:var(--act);color:var(--on)}.bt:disabled{opacity:.45;cursor:default;border-color:transparent}.bt svg{width:20px;height:20px;flex:none}
+.ro{width:44px;padding:0;font-size:20px}svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}[aria-pressed=true]>.es,.es.on{fill:currentColor}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 </style></head><body>
 <style>
-header[hidden]{display:none}header{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:end;padding-top:32px}
-header div{align-self:center;padding-bottom:32px}h1{font-size:clamp(36px,5vw,52px)}header p{margin-top:14px;font-size:18px;max-width:34ch}
-.hv{position:relative;padding:0!important}.hv canvas{display:block;width:100%;height:clamp(300px,40vw,430px);touch-action:pan-y;cursor:grab}.hv canvas:active{cursor:grabbing}
-.hv #hw{position:absolute;inset:40% 0 auto;margin:0 auto;text-align:center;max-width:none;pointer-events:none}
-.hl{display:flex;align-items:center;gap:8px;padding:0 0 20px!important}.hl>span{flex:1;text-align:center}.hl b{display:block;font-size:18px;line-height:1.25}.hl small{font-size:15px}
-.hl button{flex:none;min-height:44px;min-width:44px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;padding:4px 16px}.hl .s{background:#fff;color:var(--blue)}.hl button:hover{background:#fff;color:var(--blue)}
-@media(max-width:760px){header{grid-template-columns:minmax(0,1fr);gap:0}header div{padding-bottom:20px}.hv canvas{height:300px}.hl{flex-wrap:wrap;justify-content:center}.hl>span{order:-1;flex:1 0 100%}}
+header{background:var(--blue);color:#fff;text-align:center;padding-block:36px 28px}header h1{font-size:clamp(34px,5vw,52px)}header>p{margin-top:10px;font-size:18px}
+.hv{position:relative;max-width:900px;margin:0 auto}.hv canvas{display:block;width:100%;height:clamp(260px,34vw,380px);touch-action:pan-y;cursor:grab}.hv canvas:active,.vp canvas:active{cursor:grabbing}
+#hw{position:absolute;inset:45% 0 auto;pointer-events:none}.hl{display:grid;grid-template-columns:44px minmax(0,360px) 44px;justify-content:center;align-items:center;gap:12px}.hl b{display:block;font-size:19px;line-height:1.25}
+header .bt{background:none;border-color:#fff;color:#fff}header .bt:hover{background:#fff;color:var(--blue)}header .bt.m{background:#fff;color:var(--blue);margin-top:14px;min-width:200px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px}.bar .in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px}
+#q{flex:0 1 420px;min-height:44px;padding:6px 20px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);text-align:center}#q::placeholder{color:var(--soft);opacity:1}
+#ct{padding-top:24px}
+@media(max-width:700px){header{padding-block:28px 22px}#q{flex:1 0 100%}.bar{position:static}#ch{flex:1 0 100%;flex-wrap:nowrap}#ch .bt{flex:1 1 auto;padding-inline:8px;font-size:15px}#ct{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-16px;padding-inline:16px;padding-bottom:4px}#ct .bt{flex:none}}
 </style>
-<header class="b"><div><h1>Biblioteca STL do Nico</h1><p id="tot">159 arquivos em 25 projetos. Abra um projeto para ver todas as peças.</p></div><div class="hv"><canvas id="hc" aria-label="Peça da biblioteca em 3D. Arraste para girar."></canvas><p id="hw" role="status">Carregando a peça</p><div class="hl"><button id="ha" aria-label="Peça anterior">←</button><button id="hs" class="s">Ver em grande</button><span><b id="hn"></b><small id="hp"></small></span><button id="hb" aria-label="Peça seguinte">→</button></div></div></header>
+<header class="b"><h1>Biblioteca STL do Nico</h1><p id="tot">151 peças em 32 projetos</p>
+<div class="hv"><canvas id="hc" aria-label="Peça da biblioteca em 3D. Arraste para girar."></canvas><p id="hw" role="status">Carregando a peça</p></div>
+<div class="hl"><button class="bt ro" id="ha" aria-label="Peça anterior">←</button><div><b id="hn"></b><small id="hp"></small></div><button class="bt ro" id="hb" aria-label="Peça seguinte">→</button></div><button class="bt m" id="hs">Abrir esta peça</button></header>
+<div class="b bar"><div class="in"><nav id="ch" class="row" aria-label="Vistas"></nav><input id="q" type="search" placeholder="Buscar peça ou projeto" aria-label="Buscar peça ou projeto"></div></div>
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:12px;display:grid;gap:10px}
-#q{width:100%;max-width:520px;min-height:46px;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}#q::placeholder{color:var(--soft);opacity:1}
-#ch{display:flex;gap:8px;overflow-x:auto;padding:3px}#ch button{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:22px;background:var(--tile);font-weight:600}#ch button[aria-pressed=true]{background:var(--act);color:var(--on)}
-</style>
-<div class="b bar"><nav id="ch" aria-label="Vistas"></nav><input id="q" type="search" placeholder="Buscar em todos os projetos" aria-label="Buscar em todos os projetos"></div>
-<style>
-.bar{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}#q{justify-self:end}#ch{overflow:visible}
-#ch{flex-wrap:wrap}
-@media(max-width:620px){.bar{grid-template-columns:minmax(0,1fr)}#q{max-width:none}}
-.ps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;padding-top:32px}
-.p{display:flex;flex-direction:column;text-align:start;padding:0;border:0;border-radius:14px;background:var(--tile);overflow:hidden}
-.p:hover{outline:3px solid var(--act)}.p .cv{display:block;aspect-ratio:4/3;padding:18px}.p img{display:block;width:100%;height:100%;object-fit:contain}
-.p .mi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px}.p .mi span{display:block;aspect-ratio:1;background:var(--bg);border-radius:8px;padding:5px}
-.p .tx{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 18px}.p b{display:block;font-size:21px;font-weight:800;line-height:1.15}.p small{display:block;font-size:15px;color:var(--soft);margin-top:3px}
-.p .go{flex:none;background:var(--act);color:var(--on);font-weight:600;border-radius:22px;padding:8px 16px}
-.pw{position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--tile)}.pw .p{flex:1}.pw>.rm{margin:0 18px 18px}
-.rm{min-height:44px;border:2px solid var(--soft);border-radius:22px;background:none;color:var(--ink);font-weight:600;padding:6px 18px}.rm:hover{border-color:var(--bad);color:var(--bad)}
-.ask{display:grid;gap:10px;margin:0 18px 18px}.ask p{font-weight:600}.ask div{display:flex;flex-wrap:wrap;gap:8px}.ask .ok{background:var(--bad);border-color:var(--bad);color:var(--on)}.hd .rm{margin-top:16px}.hd .ask{margin:16px 0 0}.hd .ask p{margin:0;color:var(--ink)}
-.rs{min-height:44px;margin:0 18px 18px;border:0;border-radius:22px;background:var(--act);color:var(--on);font-weight:600}.pw.off .p{opacity:.6;cursor:default;pointer-events:none}
-.hd{padding-top:32px}.hd h2{font-size:clamp(32px,4.4vw,46px)}.hd p{margin-top:8px;color:var(--soft)}
-details{border-top:1px solid var(--rule);margin-top:20px}details+details{margin-top:0}summary{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary .im{flex:none;width:56px;height:56px;padding:4px;border-radius:8px}summary h3{font-size:20px;font-weight:800;line-height:1.2}summary small{font-size:15px;color:var(--soft)}
-summary::after{content:"";margin-inline-start:auto;margin-inline-end:8px;flex:none;width:11px;height:11px;border:solid var(--act);border-width:0 3px 3px 0;transform:rotate(45deg)}details[open]>summary::after{transform:rotate(-135deg)}
-details .g{margin:6px 0 32px}
-</style>
-<style>
-main{padding-block:8px 64px}section{padding-top:36px}section h2{font-size:clamp(26px,3.4vw,36px)}section h2 small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft);margin-inline-start:8px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:28px 20px;margin-top:18px}
-article{display:flex;flex-direction:column;position:relative}.st{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;padding:9px;border:0;border-radius:22px;background:var(--bg);color:var(--act)}.st svg,#ch svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.st[aria-pressed=true] svg,#ch svg{fill:currentColor}#ch .fv{display:flex;align-items:center;gap:8px}#ch svg{width:18px;height:18px}.im{background:var(--tile);border-radius:10px;padding:14px;aspect-ratio:1}.im img{width:100%;height:100%;object-fit:contain;display:block}
-article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}article p{font-size:14px;line-height:1.45;color:var(--soft);margin-top:4px;overflow-wrap:anywhere}
-.dl{margin-top:auto;padding-top:12px}.dl a{display:grid;place-items:center;text-align:center;text-decoration:none}.dl a,.dl button,.more{width:100%;min-height:44px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-weight:600;padding:8px 12px;position:relative;overflow:hidden}.dl button:disabled{cursor:progress;background:var(--tile);color:var(--ink)}
-.dl i{position:absolute;inset-block-end:0;inset-inline-start:0;height:5px;background:var(--act);width:0}.dl button b{font-weight:600;position:relative}
-.more{width:auto;background:none;color:var(--act);border:2px solid var(--act);padding-inline:20px;margin-top:24px}
-#no{padding-top:48px;font-size:18px}#msg{position:fixed;z-index:9;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:10px;font-weight:600}
-@media(max-width:560px){.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.im{padding:8px}article h3{font-size:16px}}
+main{padding-bottom:72px}.tt{text-align:center;padding-top:40px}.tt h2{font-size:clamp(26px,3.4vw,38px)}.tt p{margin-top:8px;color:var(--soft)}
+/* caixas: mesma largura, última linha ao centro */
+.g{--n:4;--s:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s);margin-top:22px}.g>*{flex:0 0 calc((100% - var(--s)*(var(--n) - 1))/var(--n))}
+@media(max-width:1020px){.g{--n:3}}@media(max-width:700px){.g{--n:2;--s:12px}}
+.cx{position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--tile);text-align:center;overflow:hidden}.cx:hover{box-shadow:0 0 0 3px var(--act)}.cx.on{box-shadow:0 0 0 3px var(--ink)}
+.cx .ab{flex:1;display:flex;flex-direction:column;width:100%;padding:0;border:0;background:none;text-align:center}.cx .im{display:block;width:100%;aspect-ratio:1;padding:16px}.cx img{display:block;width:100%;height:100%;object-fit:contain}
+.cx .tx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:4px 12px 16px}.cx b{font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.cx small{font-size:14px;color:var(--soft);line-height:1.35}
+.cx .ic{position:absolute;z-index:1;top:8px;inset-inline-end:8px;background:var(--bg)}.cx .ic.es2{color:var(--act)}.cx .dl{padding:0 12px 14px}.cx .dl .bt{width:100%}
+.ask{position:absolute;z-index:2;inset:0;display:grid;place-content:center;gap:12px;padding:16px;background:var(--tile);font-weight:600}.ask .ok{background:var(--bad);color:var(--on)}.ask .bt{background:var(--bg)}.ask .bt.ok{background:var(--bad)}
+@media(max-width:700px){.cx .im{padding:10px}.cx b{font-size:16px}.cx .tx{padding:2px 8px 12px}.cx .dl{padding:0 8px 10px}}
+.gr{padding-top:32px;text-align:center}.gr h3{font-size:20px;font-weight:800}
+/* página da peça */
+#pg{padding-top:20px}.tr{font-size:15px}.tr .bt{min-height:36px;padding:2px 14px;font-size:15px}
+.pp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:16px;align-items:start}
+.vp{position:relative;background:var(--tile);border-radius:14px;overflow:hidden;height:clamp(340px,44vw,540px)}.vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.vp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:20px}
+.vp:fullscreen{border-radius:0;height:100%}#vw{position:absolute;inset:46% 0 auto;text-align:center;font-weight:600;pointer-events:none}#vw span{background:var(--bg);border-radius:22px;padding:8px 16px}
+.zo{position:absolute;top:12px;inset-inline-end:12px;display:grid;gap:8px}.zo .bt{background:var(--bg)}
+.fe{margin-top:14px}#vc{margin-top:10px}#vc .c{width:36px;height:36px;padding:0;border:3px solid var(--rule);border-radius:18px}#vc .c[aria-pressed=true]{border-color:var(--bg);outline:3px solid var(--act)}#vc .bt{min-height:36px;padding:2px 14px;font-size:15px}
+.th{display:flex;gap:10px;overflow-x:auto;padding:4px;margin-top:14px;justify-content:safe center}.th button{flex:none;width:76px;height:76px;padding:6px;border:3px solid transparent;border-radius:10px;background:var(--tile)}.th button[aria-current=true]{border-color:var(--act)}.th img{display:block;width:100%;height:100%;object-fit:contain}
+.fi{text-align:center}.fi h2{font-size:clamp(26px,3vw,36px)}.fi>p{margin-top:8px;color:var(--soft)}
+.fi .dl{margin-top:20px}.fi .dl .bt{width:100%;min-height:56px;border-radius:28px;font-size:18px}.dl .bt{position:relative;overflow:hidden}.dl button:disabled{opacity:1;background:var(--tile);color:var(--ink);cursor:progress}.dl i{position:absolute;inset:auto auto 0 0;height:5px;width:0;background:var(--act)}
+.du{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.sp div{display:grid;align-content:center;min-height:82px;padding:12px;border-radius:14px;background:var(--tile)}.sp .w{grid-column:1/-1}.sp dt{font-size:14px;color:var(--soft)}.sp dd{font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.nt{margin-top:16px!important;font-size:15px}#no{padding-top:48px;font-size:18px;text-align:center}
+#msg{position:fixed;z-index:9;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:14px;font-weight:600;text-align:center}
+@media(max-width:860px){.pp{grid-template-columns:minmax(0,1fr);gap:20px}.fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#vc{gap:6px}#vc .bt{flex:0 0 auto;margin-inline:calc(50% - 90px)}#vc .c{width:33px;height:33px}.vp{height:min(96vw,52vh)}}
 </style>
 <style>
 #pz{padding-block:32px 72px}#pz h2{font-size:clamp(32px,4.4vw,46px)}#pz>p{margin-top:8px;color:var(--soft);max-width:62ch}
@@ -77,6 +77,7 @@ article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}artic
 #pz ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr);gap:24px}.vw{top:0;z-index:4}.bar{position:static}.vw canvas{height:44vh}.vb{padding:8px}.vw .wt{inset-block-end:66px}}
 </style>
+<style>#pz>h2,#pz>p,.pf,.bx small{text-align:center}#pz>p{margin-inline:auto}.vb,.sg{justify-content:center}.pf input[type=text]{text-align:center}.pf label.c{justify-content:center}.pf ol{text-align:start}.pf legend{margin-inline:auto}#pz button{text-align:center}</style>
 <section id="pz" class="b" hidden aria-label="Personalizar case de isqueiro">
 <h2>Personalizar isqueiro</h2><p>Escreva um nome e baixe a case pronta para imprimir. A forma é a do isqueiro Clipper, com o molde do Nico por dentro.</p>
 <div class="pg"><div class="vw"><canvas id="pcv" aria-label="Imagem 3D da case. Arraste para girar."></canvas><p class="wt" id="pwt" role="status"><span>Carregando o personalizador</span></p>
@@ -91,36 +92,23 @@ article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}artic
 <fieldset data-so="s"><legend>Na impressão</legend><ol><li>Abra o 3MF no Anycubic Slicer Next. A case já vem em pé, com a abertura para cima.</li><li>Use camada de 0,2 mm e suportes desligados. As letras têm a parte de baixo inclinada para não precisarem deles.</li><li>Imprima primeiro uma e teste o encaixe. Se o isqueiro entrar muito apertado, escolha 17,6 ou 17,7 mm.</li></ol></fieldset>
 <fieldset data-so="t" hidden><legend>Na impressão</legend><ol><li>Abra o 3MF no Anycubic Slicer Next. A case e a tampa já vêm em pé, sem suportes.</li><li>A impressora para na camada 14. Ponha 2 ímãs de 8 × 2 mm em cada peça, encostados à esquerda: o de trás com a marca para cima, o da frente para baixo.</li><li>Confirme que nenhum ímã passa da superfície e retome.</li></ol><small>O STL não leva a pausa. Para pôr os ímãs, use o 3MF.</small></fieldset></form></div></section>
 
-<main class="b"><div id="ls"></div><p id="no" hidden>Nenhuma peça com esse nome. Tente outra palavra ou escolha “Todos”.</p></main>
-<style>
-.see{display:block;position:relative;width:100%;border:0}.see span{position:absolute;inset:auto 8px 8px auto;background:var(--bg);color:var(--act);border-radius:16px;padding:4px 12px;font-size:14px;font-weight:600}.see:hover{outline:3px solid var(--act)}.see:hover span{background:var(--act);color:var(--on)}
-#v3{position:fixed;inset:0;z-index:8;background:rgb(10 12 20/.72);display:grid;place-items:center;padding:20px}
-#v3>div{background:var(--bg);border-radius:14px;width:min(1120px,100%);height:min(820px,100%);display:flex;flex-direction:column;overflow:hidden}
-.vt{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px}.vt div{flex:1}.vt h2{font-size:22px;line-height:1.2}.vt p{font-size:15px;color:var(--soft);margin-top:3px}
-#v3 button{min-height:44px;border:0;border-radius:22px;background:var(--tile);font-weight:600;padding:6px 16px}#v3 button:disabled{opacity:.45;cursor:default}#v3 [aria-pressed=true]{background:var(--act);color:var(--on)}
-.vp{position:relative;flex:1;min-height:0;background:var(--tile)}.vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.vp canvas:active{cursor:grabbing}
-#vw{position:absolute;inset:45% 0 auto;text-align:center;font-weight:600;pointer-events:none}#vw span{background:var(--bg);border-radius:22px;padding:8px 16px}
-#v3 .zo{position:absolute;inset:12px 12px auto auto;display:grid;gap:8px}#v3 .zo button{width:44px;padding:0;font-size:22px;background:var(--bg)}
-.vf{display:grid;gap:10px;padding:12px 18px 16px}.vf>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vf .n{margin-inline-start:auto;display:flex;gap:8px}
-#vc button{width:44px;padding:0;border:3px solid var(--rule)}#vc .of{width:auto;padding:4px 14px}#vc button[aria-pressed=true]{border-color:var(--act);outline:2px solid var(--act);outline-offset:1px}
-#v3 .dl{padding:0;margin:0 0 0 auto}#v3 .dl button{background:var(--act);color:var(--on);border-radius:22px;min-width:150px}#v3 .dl button:disabled{opacity:1;background:var(--tile);color:var(--ink)}
-@media(max-width:700px){#v3{padding:0}#v3>div{height:100%;border-radius:0}.vt{padding:12px 14px 8px}.vt h2{font-size:19px}.vf{padding:10px 14px 14px;gap:8px}.vf>div{flex-wrap:nowrap;overflow-x:auto;padding:3px}.vf>div>*{flex:none}#v3 .vf .dl{flex:1}#v3 .vf .dl button{min-width:0;padding-inline:8px}#v3 #va,#v3 #vz{padding-inline:12px}.vf #vc+div{overflow:visible}}
-</style>
-<div id="v3" role="dialog" aria-modal="true" aria-labelledby="vn" hidden><div>
-<div class="vt"><div><h2 id="vn"></h2><p id="vd"></p></div><button id="vx">Fechar</button></div>
-<div class="vp"><canvas id="vv" aria-label="Peça em 3D. Arraste para girar, use dois dedos ou a roda do rato para aproximar."></canvas><p id="vw" role="status"><span></span></p><div class="zo"><button data-m="1" aria-label="Aproximar">+</button><button data-m="2" aria-label="Afastar">−</button></div></div>
-<div class="vf"><div><button id="vg" aria-pressed="false">Girar sozinho</button><button data-w="inicio">Repor vista</button><button data-w="frente">Frente</button><button data-w="lado">Lado</button><button data-w="cima">Cima</button><button data-w="baixo">Baixo</button></div>
-<div id="vc" role="group" aria-label="Cor na imagem"></div>
-<div><button id="va">← Anterior</button><button id="vz">Seguinte →</button><div class="dl"><button id="vb"><i></i><b>Baixar</b></button></div></div></div>
-</div></div>
+
+<section id="pg" class="b" hidden aria-label="Página da peça"><nav class="row tr" aria-label="Caminho" id="tr"></nav>
+<div class="pp"><div><div class="vp" id="vp"><canvas id="vv" aria-label="Peça em 3D. Arraste para girar, use dois dedos ou os botões para aproximar."></canvas><img id="vi" alt="" hidden><p id="vw" role="status"><span></span></p>
+<div class="zo"><button class="bt ro" data-zo="1" aria-label="Aproximar">+</button><button class="bt ro" data-zo="2" aria-label="Afastar">−</button><button class="bt ro" id="vf" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+<div id="v3"><div class="row fe"><button class="bt" id="vg" aria-pressed="false">Girar</button><button class="bt" data-w="inicio">Repor</button><button class="bt" data-w="frente">Frente</button><button class="bt" data-w="lado">Lado</button><button class="bt" data-w="cima">Cima</button><button class="bt" data-w="baixo">Baixo</button></div><div class="row" id="vc" role="group" aria-label="Cor na imagem"></div></div>
+<div class="th" id="th" role="group" aria-label="Peças do projeto"></div></div>
+<div class="fi" id="fi"></div></div></section>
+<main class="b"><div id="ct" class="row" role="group" aria-label="Categorias"></div><div id="ls"></div><p id="no" hidden></p></main>
 <div id="msg" role="status" hidden></div>
 <script src="stl.js"></script>
 <script src="ver3d.js"></script>
 <script src="aba.js"></script>
 <script>{
-// projeto: [id, nome, peça da capa]; em cada peça, g = projeto e c = grupo dentro do projeto
-const G=[["ovo","Expositor de ovos","expositor_casca_ovo"],["ovopausa","Ovo oco com pausa","ovo_oco_com_pausa"],["chaveiros","Chaveiro O","chaveiro_o_2_faces"],["venom","Case Venom","venom_apresentacao"],["polvo","Case Polvo","polvo_apresentacao"],["voronoi","Case Voronoi","voronoi_apresentacao"],["biomorfica","Case Biomórfica","biomorfica_apresentacao"],["rosebud","Case Rosebud","rosebud_apresentacao"],["skull","Case Skull n Roses","skull_apresentacao"],["cobras","Case Cobras","cobras_apresentacao"],["cogumelo","Case Cogumelo","cogumelo_apresentacao"],["leaf","Case Leaf Vein","leaf_v3_cores"],["magnetica","Case magnética","case_magnetica_apresentacao_cores"],["tabcaramelo","Tabuleiro Caramelo","tabuleiro_caramelo_lilas_1_peca_com_pausa"],["tabcbr","Tabuleiro CBR","tabuleiro_cbr_logotipo_v2"],["tabfolha","Tabuleiro Folha","tabuleiro_v5"],["caramelo","Cachorro Caramelo","meshy_ai_hydrant_hound_20261016_texture"],["clipper","Cases Clipper","hexclip_cp11_v2"],["cubo","Cubo de gelo","cubo_gelo_cubo_gelo_realista_oco"],["ia","Caixa de IA","projeto_caixa_ia_v2_caixa_ia_v2_base"],["hexapode","Robô hexápode","hexapode_stl_rosto_caixa"],["caixas","Caixas e organizadores","carteira_organizadora_base"],["incensario","Incensário","incensario_3d_incensario_completo"],["snoop","Busto do Snoop","snoop_pintado"],["patinhos","Patinhos","patinho_um"]];
-const I=[{"id":"expositor_casca_ovo","g":"ovo","n":"Expositor completo, 3 cores, Kobra S1","f":"expositor_casca_ovo.3mf","d":[97.3,78.4,85.5],"s":14752610,"z":10049449,"src":["f/ovo-1.bin"],"x":0,"dup":"","t":"2026-11-21","c":"Para imprimir"},
+// projeto: [id, nome, peça da capa, categoria]; em cada peça, g = projeto e c = grupo dentro do projeto
+const G=[["magnetica","Case magnética","case_magnetica_apresentacao_cores","Cases de isqueiro"],["clipper","Cases Clipper","hexclip_cp11_v2","Cases de isqueiro"],["leaf","Case Leaf Vein","leaf_v3_cores","Cases de isqueiro"],["venom","Case Venom","venom_apresentacao","Cases de isqueiro"],["polvo","Case Polvo","polvo_apresentacao","Cases de isqueiro"],["voronoi","Case Voronoi","voronoi_apresentacao","Cases de isqueiro"],["biomorfica","Case Biomórfica","biomorfica_apresentacao","Cases de isqueiro"],["rosebud","Case Rosebud","rosebud_apresentacao","Cases de isqueiro"],["skull","Case Skull n Roses","skull_apresentacao","Cases de isqueiro"],["cobras","Case Cobras","cobras_apresentacao","Cases de isqueiro"],["cogumelo","Case Cogumelo","cogumelo_apresentacao","Cases de isqueiro"],["tab-lilas","Tabuleiro Caramelo lilás","tabuleiro_caramelo_lilas_1_peca_com_pausa","Tabuleiros"],["tab-lilas-amarelo","Tabuleiro Caramelo lilás e amarelo","tabuleiro_caramelo_lilas_v2","Tabuleiros"],["tab-lilas-verde","Tabuleiro Caramelo lilás e verde","tabuleiro_caramelo_lilas_verde_v2","Tabuleiros"],["tab-preto","Tabuleiro Caramelo preto","tabuleiro_caramelo_vertical_6_cores_v2","Tabuleiros"],["tab-preto-amarelo","Tabuleiro Caramelo preto e amarelo","tabuleiro_caramelo_vertical_v2","Tabuleiros"],["tab-deitado","Tabuleiro Caramelo deitado","tabuleiro_caramelo_6_cores_v2","Tabuleiros"],["tab-deitado-amarelo","Tabuleiro Caramelo deitado e amarelo","tabuleiro_caramelo_v2","Tabuleiros"],["tab-cbr","Tabuleiro CBR","tabuleiro_cbr_logotipo_v2","Tabuleiros"],["tab-liso","Tabuleiro liso","tabuleiro_cbr_v2","Tabuleiros"],["tab-folha","Tabuleiro Folha","tabuleiro_v5","Tabuleiros"],["caramelo","Cachorro Caramelo","meshy_ai_hydrant_hound_20261016_texture","Figuras"],["snoop","Busto do Snoop","snoop_pintado","Figuras"],["patinhos","Patinhos","patinho_um","Figuras"],["ovo","Expositor de ovos","expositor_casca_ovo","Decoração"],["ovopausa","Ovo oco com pausa","ovo_oco_com_pausa","Decoração"],["cubo","Cubo de gelo","cubo_gelo_cubo_gelo_realista_oco","Decoração"],["incensario","Incensário","incensario_3d_incensario_completo","Decoração"],["chaveiros","Chaveiro O","chaveiro_o_2_faces","Úteis"],["caixas","Caixas e organizadores","carteira_organizadora_base","Úteis"],["hexapode","Robô hexápode","hexapode_stl_rosto_caixa","Eletrônica e robôs"],["ia","Caixa de IA","projeto_caixa_ia_v2_caixa_ia_v2_base","Eletrônica e robôs"]];
+const I=[
+{"id":"expositor_casca_ovo","g":"ovo","n":"Expositor completo, 3 cores, Kobra S1","f":"expositor_casca_ovo.3mf","d":[97.3,78.4,85.5],"s":14752610,"z":10049449,"src":["f/ovo-1.bin"],"x":0,"dup":"","t":"2026-11-21","c":"Para imprimir"},
 {"id":"expositor_casca_ovo_stl","g":"ovo","n":"Expositor completo, sem cores","f":"expositor_casca_ovo.stl","d":[97.3,78.4,85.5],"s":58809584,"z":3697780,"src":["f/ovo-3.bin","f/ovo-4.bin","f/ovo-5.bin"],"x":0,"dup":"","t":"2026-11-21","c":"Para imprimir"},
 {"id":"expositor_ovo_casca","g":"ovo","n":"Casca rachada","f":"expositor_ovo_casca.stl","d":[76.8,76.8,64.1],"s":52779684,"z":3328305,"src":["f/ovo-3.bin"],"x":0,"dup":"","t":"2026-11-21","c":"Peças separadas"},
 {"id":"expositor_ovo_pes","g":"ovo","n":"Pés com tiras","f":"expositor_ovo_pes.stl","d":[96.4,62.2,30.1],"s":5789184,"z":360504,"src":["f/ovo-4.bin"],"x":0,"dup":"","t":"2026-11-21","c":"Peças separadas"},
@@ -163,25 +151,17 @@ const I=[{"id":"expositor_casca_ovo","g":"ovo","n":"Expositor completo, 3 cores,
 {"id":"case_magnetica_sem_furos","g":"magnetica","n":"Case e tampa, nico só por fora","f":"case magnetica sem furos.3mf","d":[83.6,44.7,68.8],"s":1744726,"z":1721452,"src":["f/105.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Para imprimir","nt":"Textura a partir de “Hex Clipper Sleeve”, de ELLANAS (CC BY-NC, sem uso comercial)."},
 {"id":"case_magnetica_apresentacao_cores","g":"magnetica","n":"Case fechada com isqueiro, a cores","f":"case_magnetica_apresentacao_cores_v4.3mf","d":[29.2,24.7,96.8],"s":1727683,"z":1704387,"src":["f/106.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Apresentação","nt":"Textura a partir de “Hex Clipper Sleeve”, de ELLANAS (CC BY-NC, sem uso comercial)."},
 {"id":"case_magnetica_apresentacao_stl","g":"magnetica","n":"Case fechada com isqueiro, sem cores","f":"case_magnetica_apresentacao_v5.stl","d":[29.2,24.7,96.8],"s":3980384,"z":3980384,"src":["f/107.stl"],"x":0,"dup":"","t":"2026-12-26","c":"Apresentação","nt":"Textura a partir de “Hex Clipper Sleeve”, de ELLANAS (CC BY-NC, sem uso comercial)."},
-{"id":"tabuleiro_caramelo_lilas_1_peca_com_pausa","g":"tabcaramelo","n":"Caramelo lilás, uma peça, 7 cores com pausa","f":"caramelo_lilas_1_peca_com_pausa.3mf","d":[160.0,220.0,30.0],"s":8520760,"z":8315671,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
-{"id":"tabuleiro_caramelo_lilas_pausa_cores_originais","g":"tabcaramelo","n":"Caramelo lilás, 7 cores com pausa, dois objetos","f":"caramelo_lilas_pausa_cores_originais.3mf","d":[160.0,220.0,30.0],"s":7634845,"z":7417535,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
-{"id":"tabuleiro_caramelo_lilas_com_pausa","g":"tabcaramelo","n":"Caramelo lilás com pausa, 4 filamentos, dois objetos","f":"caramelo_lilas_com_pausa.3mf","d":[160.0,220.0,30.0],"s":6820807,"z":6618180,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
-{"id":"tabuleiro_caramelo_lilas_cores_fieis_v2","g":"tabcaramelo","n":"Caramelo lilás, todas as cores, 7 rolos","f":"caramelo_lilas_cores_fieis_v2.3mf","d":[160.0,220.0,30.0],"s":6820667,"z":6627390,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
-{"id":"tabuleiro_caramelo_lilas_v2","g":"tabcaramelo","n":"Caramelo lilás com amarelo, 4 cores","f":"caramelo_lilas_v2.3mf","d":[160.0,220.0,30.0],"s":5697992,"z":5587539,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
-{"id":"tabuleiro_caramelo_lilas_verde_v2","g":"tabcaramelo","n":"Caramelo lilás com verde, 4 cores","f":"caramelo_lilas_verde_v2.3mf","d":[160.0,220.0,30.0],"s":2414890,"z":2354473,"src":["f/89.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro lilás"},
-{"id":"tabuleiro_teste_pausa_1_peca","g":"tabcaramelo","n":"Teste da pausa, uma peça","f":"teste_pausa_1_peca.3mf","d":[48.0,34.0,3.0],"s":19278,"z":18722,"src":["f/98.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Testes da pausa"},
-{"id":"tabuleiro_teste_pausa_4_lugares","g":"tabcaramelo","n":"Teste da pausa, 4 filamentos","f":"teste_pausa_4_lugares.3mf","d":[48.0,34.0,3.0],"s":18474,"z":17881,"src":["f/100.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Testes da pausa"},
-{"id":"tabuleiro_caramelo_vertical_6_cores_v2","g":"tabcaramelo","n":"Caramelo preto na vertical, 6 cores","f":"caramelo_vertical_6_cores_v2.3mf","d":[160.0,220.0,30.0],"s":2966003,"z":2895517,"src":["f/91.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro preto"},
-{"id":"tabuleiro_caramelo_vertical_v2","g":"tabcaramelo","n":"Caramelo preto na vertical, 4 cores","f":"caramelo_vertical_v2.3mf","d":[160.0,220.0,30.0],"s":2707639,"z":2660825,"src":["f/92.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro preto"},
-{"id":"tabuleiro_caramelo_6_cores_v2","g":"tabcaramelo","n":"Caramelo preto na horizontal, 6 cores","f":"caramelo_6_cores_v2.3mf","d":[220.0,160.0,30.0],"s":2504007,"z":2450581,"src":["f/93.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro preto"},
-{"id":"tabuleiro_caramelo_v2","g":"tabcaramelo","n":"Caramelo preto na horizontal, 4 cores","f":"caramelo_v2.3mf","d":[220.0,160.0,30.0],"s":2442893,"z":2407455,"src":["f/94.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro preto"},
-{"id":"tabuleiro_cbr_logotipo_v2","g":"tabcbr","n":"CBR com logotipo, 3 cores","f":"CBR_logotipo_v2.3mf","d":[160.0,220.0,30.0],"s":474503,"z":461326,"src":["f/95.bin"],"x":0,"dup":"","t":"2026-12-26","c":"CBR"},
-{"id":"tabuleiro_cbr_v2","g":"tabcbr","n":"CBR liso, 1 cor","f":"CBR_v2.3mf","d":[160.0,220.0,30.0],"s":204054,"z":202711,"src":["f/96.bin"],"x":0,"dup":"","t":"2026-12-26","c":"CBR"},
-{"id":"tabuleiro_original","g":"tabfolha","n":"Folha, original","f":"plateau à tabac feuille.3mf","d":[160.0,220.0,20.0],"s":1695498,"z":1668628,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Folha","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
-{"id":"tabuleiro_v5","g":"tabfolha","n":"Folha, reforçado v5","f":"tabuleiro_folha_reforcado_v5.3mf","d":[160.0,220.0,30.0],"s":801256,"z":791653,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Folha","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
-{"id":"tabuleiro_v4","g":"tabfolha","n":"Folha, reforçado v4","f":"tabuleiro_folha_reforcado_v4.3mf","d":[160.0,220.0,30.0],"s":801215,"z":790360,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Folha","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
-{"id":"tabuleiro_v3","g":"tabfolha","n":"Folha, reforçado v3","f":"tabuleiro_folha_reforcado_v3.3mf","d":[160.0,220.0,20.2],"s":655387,"z":638818,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Folha","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
-{"id":"tabuleiro_v2","g":"tabfolha","n":"Folha, reforçado v2","f":"tabuleiro_folha_reforcado_v2.3mf","d":[160.0,220.0,20.2],"s":650155,"z":633651,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Folha","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
+{"id":"tabuleiro_caramelo_lilas_1_peca_com_pausa","g":"tab-lilas","n":"Tabuleiro, 7 cores, uma peça com pausa","f":"caramelo_lilas_1_peca_com_pausa.3mf","d":[160.0,220.0,30.0],"s":8520760,"z":8315671,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
+{"id":"tabuleiro_teste_pausa_1_peca","g":"tab-lilas","n":"Teste da pausa, 48 mm","f":"teste_pausa_1_peca.3mf","d":[48.0,34.0,3.0],"s":19278,"z":18722,"src":["f/98.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Teste antes de imprimir"},
+{"id":"tabuleiro_caramelo_lilas_v2","g":"tab-lilas-amarelo","n":"Tabuleiro, 4 cores com amarelo","f":"caramelo_lilas_v2.3mf","d":[160.0,220.0,30.0],"s":5697992,"z":5587539,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"Arquivo só na biblioteca privada, por enquanto."},
+{"id":"tabuleiro_caramelo_lilas_verde_v2","g":"tab-lilas-verde","n":"Tabuleiro, 4 cores com verde","f":"caramelo_lilas_verde_v2.3mf","d":[160.0,220.0,30.0],"s":2414890,"z":2354473,"src":["f/89.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_caramelo_vertical_6_cores_v2","g":"tab-preto","n":"Tabuleiro vertical, 6 cores, hidrante vermelho","f":"caramelo_vertical_6_cores_v2.3mf","d":[160.0,220.0,30.0],"s":2966003,"z":2895517,"src":["f/91.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_caramelo_vertical_v2","g":"tab-preto-amarelo","n":"Tabuleiro vertical, 4 cores, hidrante amarelo","f":"caramelo_vertical_v2.3mf","d":[160.0,220.0,30.0],"s":2707639,"z":2660825,"src":["f/92.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_caramelo_6_cores_v2","g":"tab-deitado","n":"Tabuleiro horizontal, 6 cores, hidrante vermelho","f":"caramelo_6_cores_v2.3mf","d":[220.0,160.0,30.0],"s":2504007,"z":2450581,"src":["f/93.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_caramelo_v2","g":"tab-deitado-amarelo","n":"Tabuleiro horizontal, 4 cores, hidrante amarelo","f":"caramelo_v2.3mf","d":[220.0,160.0,30.0],"s":2442893,"z":2407455,"src":["f/94.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_cbr_logotipo_v2","g":"tab-cbr","n":"Tabuleiro com logotipo, 3 cores","f":"CBR_logotipo_v2.3mf","d":[160.0,220.0,30.0],"s":474503,"z":461326,"src":["f/95.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_cbr_v2","g":"tab-liso","n":"Tabuleiro liso, 1 cor","f":"CBR_v2.3mf","d":[160.0,220.0,30.0],"s":204054,"z":202711,"src":["f/96.bin"],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro"},
+{"id":"tabuleiro_v5","g":"tab-folha","n":"Tabuleiro reforçado v5","f":"tabuleiro_folha_reforcado_v5.3mf","d":[160.0,220.0,30.0],"s":801256,"z":791653,"src":[],"x":0,"dup":"","t":"2026-12-26","c":"Tabuleiro","l":"https://claude.ai/artifact/FJtm6ptaa2qNyDEkiZurbN#tabuleiros","nt":"A partir de “Plateau à Rouler &amp; Récupération”, de Preda 3D (MakerWorld). A licença não permite baixar aqui."},
 {"id":"caramelo_desmontado_40cm","g":"caramelo","n":"Caramelo desmontado, 40 cm","f":"caramelo desmontado 40cm.stl","d":[509.6000061035156,507.3999938964844,400.0],"s":40526984,"z":3718869,"src":["f/9.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
 {"id":"caramelo_desmontado_25cm","g":"caramelo","n":"Caramelo desmontado, 25 cm","f":"caramelo desmontado 25cm.stl","d":[318.5,317.1000061035156,250.0],"s":40526984,"z":3721484,"src":["f/8.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
 {"id":"caramelo_desmontado_10cm","g":"caramelo","n":"Caramelo desmontado, 10 cm","f":"caramelo desmontado 10cm.stl","d":[127.4000015258789,126.80000305175781,100.0],"s":40526984,"z":3718868,"src":["f/10.bin"],"x":0,"dup":"","t":"2026-10-22","c":"Cachorro no hidrante"},
@@ -284,76 +264,74 @@ const nf=(x,d)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
 const size=b=>b<1e6?nf(Math.max(1,b/1e3),0)+' kB':nf(b/1e6,1)+' MB';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const date=t=>t.split('-').reverse().join('/');
-const name=Object.fromEntries(G);const cover=Object.fromEntries(G.map(g=>[g[0],g[2]]));let cur='';
-for(const i of I)i.k=norm(i.n+' '+i.f+' '+name[i.g]+' '+i.c+' '+i.dup);
-// projetos removidos: ficam guardados na conta e podem ser repostos
-let gone=new Set,ask='';try{gone=new Set(JSON.parse(localStorage.stlrem||'[]'))}catch(e){}
-const live=()=>I.filter(i=>!gone.has(i.g)),shown=()=>G.filter(g=>!gone.has(g[0]));
-const rmv=k=>ask===k?`<div class="ask" role="group" aria-label="Confirmar remoção"><p>Remover ${name[k]}? Dá para repor depois.</p><div><button class="rm ok" data-y="${k}">Remover</button><button class="rm" data-n="${k}">Cancelar</button></div></div>`:`<button class="rm" data-r="${k}" aria-label="Remover o projeto ${name[k]}">Remover</button>`;
-const route=()=>{const h=location.hash.slice(1);cur=h==='favoritos'?'fav':h==='removidos'?'rem':h==='personalizar'?'pz':name[h]&&!gone.has(h)?h:'';ask=''};
-try{q.value=sessionStorage.stlq||''}catch(e){}
-const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg>';
-const kind=i=>i.f.endsWith('.3mf')?'Baixar 3MF':'Baixar STL';
-let fav=new Set;try{fav=new Set(JSON.parse(localStorage.stlfav||'[]'))}catch(e){}
-const lab=i=>(fav.has(i.id)?'Tirar dos favoritos: ':'Pôr nos favoritos: ')+i.n;
-const card=i=>`<article>${i.src.length?`<button class="im see" data-see="${i.id}" aria-label="Ver em 3D: ${i.n}">${pic(i.id)}<span>Ver em 3D</span></button>`:`<div class="im"><img ${i.u?`src="${i.u}"`:""} data-t="${i.id}" width="520" height="520" alt="${i.n}"></div>`}<h3>${i.n}</h3><p>${i.d.map(x=>nf(x,1)).join(' × ')} mm</p><p>${size(i.s)}, ${date(i.t)}</p><p>${i.f}</p>${i.x?'<p>Na imagem, as peças foram aproximadas.</p>':''}${i.dup?`<p>Igual a ${i.dup}</p>`:''}${i.nt?`<p>${i.nt}</p>`:''}<div class="dl">${i.l?`<a href="${i.l}">${i.lb||'Abrir na biblioteca privada'}</a>`:`<button data-id="${i.id}"><i></i><b>${kind(i)}</b></button>`}</div><button class="st" data-f="${i.id}" aria-pressed="${fav.has(i.id)}" aria-label="${lab(i)}">${star}</button></article>`;
-const byId=Object.fromEntries(I.map(i=>[i.id,i]));
-const pic=id=>`<img ${byId[id].u?`src="${byId[id].u}"`:''} data-t="${id}" width="520" height="520" alt="">`;
-const num=n=>n+(n===1?' arquivo':' arquivos');
+const P=Object.fromEntries(G.map(([k,n,c,t])=>[k,{k,n,c,t}])),CT=[...new Set(G.map(g=>g[3]))],byId=Object.fromEntries(I.map(i=>[i.id,i]));
+for(const i of I)i.k=norm([i.n,i.f,P[i.g].n,P[i.g].t,i.c,i.dup].join(' '));
+const num=n=>n+(n===1?' peça':' peças'),of=k=>I.filter(i=>i.g===k),mm=i=>i.d.map(x=>nf(x,1)).join(' × ')+' mm',tipo=i=>i.f.endsWith('.3mf')?'3MF':'STL',kind=i=>'Baixar '+tipo(i);
 const groups=a=>{const m=new Map;for(const i of a)m.has(i.c)?m.get(i.c).push(i):m.set(i.c,[i]);return[...m]};
-// entrada: um cartão por projeto, com a capa e mais quatro peças de grupos diferentes
-const home=(G0,off)=>`<div class="ps">${G0.map(([k,n,c])=>{const a=I.filter(i=>i.g===k),gs=groups(a),mix=[];
- for(let r=0;mix.length<4&&r<a.length;r++)for(const[,x]of gs)if(x[r]&&x[r].id!==c&&mix.length<4)mix.push(x[r].id);
- return`<div class="pw${off?' off':''}"><button class="p"${off?' tabindex="-1" aria-disabled="true"':''} data-p="${k}"><span class="cv">${pic(c)}</span><span class="mi">${mix.map(x=>`<span>${pic(x)}</span>`).join('')}</span><span class="tx"><span><b>${n}</b><small>${num(a.length)}${gs.length>1?` em ${gs.length} grupos`:''}</small></span>${off?'':'<span class="go">Abrir</span>'}</span></button>${off?`<button class="rs" data-b="${k}" aria-label="Repor o projeto ${n}">Repor</button>`:rmv(k)}</div>`}).join('')}</div>`;
-// projeto: grupos que abrem e fecham; em projetos pequenos ficam todos abertos
-const project=k=>{const a=I.filter(i=>i.g===k),gs=groups(a),all=a.length<=12;
- return`<div class="hd"><h2>${name[k]}</h2><p>${num(a.length)}${gs.length>1?`. Toque num grupo para ver as peças.`:''}</p>${rmv(k)}</div>`+(gs.length>1?gs.map(([n,x],j)=>`<details${all||!j?' open':''}><summary><span class="im">${pic(x[0].id)}</span><span><h3>${n}</h3><small>${num(x.length)}</small></span></summary><div class="g">${x.map(card).join('')}</div></details>`).join(''):`<div class="g">${a.map(card).join('')}</div>`)};
-const list=a=>G.map(([k,n])=>{const x=a.filter(i=>i.g===k);return x.length?`<section><h2>${n}<small>${num(x.length)}</small></h2><div class="g">${x.map(card).join('')}</div></section>`:''}).join('');
+// removidos e favoritos ficam guardados neste navegador
+const read=k=>{try{return JSON.parse(localStorage[k]||'[]')}catch(e){return[]}};
+let gone=new Set(read('stlrem').filter(k=>P[k])),fav=new Set(read('stlfav')),ask='',cur='',sel='',cat='',homeY=0;try{cat=sessionStorage.stlcat||'';if(!CT.includes(cat))cat='';q.value=sessionStorage.stlq||''}catch(e){}
+const keep=()=>{try{localStorage.stlfav=JSON.stringify([...fav]);localStorage.stlrem=JSON.stringify([...gone])}catch(e){}};
+const shown=()=>G.filter(g=>!gone.has(g[0]));
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1)),i=h.startsWith('peca-')&&byId[h.slice(5)];ask='';sel='';
+ if(i&&!gone.has(i.g)){cur='pg';sel=i.id}else if(P[h]&&!gone.has(h)){cur='pg';sel=P[h].c}else cur={favoritos:'fav',removidos:'rem',personalizar:'pz'}[h]||''};
+const star=on=>`<svg class="es${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg>`;
+const xis='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const pic=id=>`<img ${byId[id].u?`src="${byId[id].u}"`:''} data-t="${id}" width="520" height="520" alt="">`;
+const favb=(i,c,t)=>`<button class="bt ${c}" data-f="${i.id}" data-tx="${t?1:''}" aria-pressed="${fav.has(i.id)}" aria-label="${(fav.has(i.id)?'Tirar dos favoritos: ':'Pôr nos favoritos: ')+i.n}">${star(fav.has(i.id))}${t?'Favorito':''}</button>`;
+const baixa=(i,m)=>`<div class="dl">${i.l?`<a class="bt ${m}" href="${i.l}">${i.lb||'Abrir na biblioteca privada'}</a>`:`<button class="bt ${m}" data-id="${i.id}"><i></i><b>${kind(i)}</b></button>`}</div>`;
+const proj=([k,n,c],off)=>{const a=of(k);return`<div class="cx"><button class="ab"${off?' disabled':''} data-p="${k}"><span class="im">${pic(c)}</span><span class="tx"><b>${n}</b><small>${a.length>1?num(a.length):mm(a[0])}${a.some(i=>i.src.length)?'':' · só imagem'}</small></span></button>${off?`<div class="dl"><button class="bt m" data-b="${k}">Repor</button></div>`:ask===k?`<div class="ask" role="group" aria-label="Confirmar remoção"><span>Remover ${n}?</span><button class="bt ok" data-y="${k}">Remover</button><button class="bt" data-n="${k}">Cancelar</button></div>`:`<button class="bt ro ic" data-r="${k}" aria-label="Remover o projeto ${n}">${xis}</button>`}</div>`};
+const card=i=>`<div class="cx${i.id===sel?' on':''}"><button class="ab" data-o="${i.id}"${i.id===sel?' aria-current="true"':''}><span class="im">${pic(i.id)}</span><span class="tx"><b>${i.n}</b><small>${mm(i)}</small><small>${tipo(i)}, ${size(i.s)}</small></span></button>${favb(i,'ro ic es2')}${baixa(i,'m')}</div>`;
+const sec=(t,n,x)=>x.length?`<section class="tt"><h2>${t}</h2><p>${n}</p></section><div class="g">${x.join('')}</div>`:'';
+const home=()=>CT.filter(c=>!cat||c===cat).map(c=>{const a=shown().filter(g=>g[3]===c);return sec(c,a.length+(a.length===1?' projeto':' projetos'),a.map(g=>proj(g)))}).join('')||'<div class="tt"><p>Não há projetos aqui. Se os removeu, abra Removidos para os repor.</p></div>';
+const lista=a=>G.map(([k,n])=>{const x=a.filter(i=>i.g===k);return sec(n,num(x.length),x.map(card))}).join('');
+function peca(i){
+ const p=P[i.g],a=of(i.g),n=a.indexOf(i),gs=groups(a),cabe=!i.x&&i.d[2]<=250&&i.d[0]<=250&&i.d[1]<=250;
+ $('tr').innerHTML=`<button class="bt" data-cat="">Projetos</button><button class="bt" data-cat="${p.t}">${p.t}</button>`;
+ $('fi').innerHTML=`<h2>${p.n}</h2><p>${i.n}</p>${baixa(i,'m')}<div class="du">${favb(i,'',1)}<button class="bt" data-copy="${i.id}">Copiar link</button></div>`+(a.length>1?`<div class="du"><button class="bt" data-o="${n?a[n-1].id:''}"${n?'':' disabled'}>← Anterior</button><button class="bt" data-o="${n<a.length-1?a[n+1].id:''}"${n<a.length-1?'':' disabled'}>Seguinte →</button></div>`:'')+
+ `<dl class="sp"><div class="w"><dt>Medidas</dt><dd>${mm(i)}</dd></div><div><dt>Arquivo</dt><dd>${tipo(i)}, ${size(i.s)}</dd></div><div><dt>Kobra S1, mesa de 250 mm</dt><dd>${i.x?'Várias peças, arrume no fatiador':cabe?'Cabe':'Não cabe inteira'}</dd></div><div><dt>Data</dt><dd>${date(i.t)}</dd></div><div><dt>Grupo</dt><dd>${i.c}</dd></div><div class="w"><dt>Nome do arquivo</dt><dd>${i.f}</dd></div></dl>${i.dup?`<p class="nt">Igual a ${i.dup}</p>`:''}${i.nt?`<p class="nt">${i.nt}</p>`:''}`;
+ $('th').hidden=a.length<2;$('th').innerHTML=a.map(x=>`<button data-o="${x.id}" aria-current="${x===i}" aria-label="${x.n}" title="${x.n}">${pic(x.id)}</button>`).join('');
+ const e=$('th').querySelector('[aria-current=true]');if(e)$('th').scrollLeft=e.offsetLeft-$('th').offsetLeft-$('th').clientWidth/2+38;
+ const mais=shown().filter(g=>g[3]===p.t&&g[0]!==p.k).slice(0,4);
+ ls.innerHTML=(a.length>1?`<section class="tt" id="arq"><h2>Arquivos deste projeto</h2><p>${num(a.length)}${gs.length>1?` em ${gs.length} grupos`:''}</p></section>`+gs.map(([t,x])=>`${gs.length>1?`<div class="gr"><h3>${t}</h3></div>`:''}<div class="g">${x.map(card).join('')}</div>`).join(''):'')+sec('Mais em '+p.t,'Outros projetos da mesma categoria',mais.map(g=>proj(g)));
+ document.title=i.n+' · '+p.n}
 function draw(){
- const w=norm(q.value).split(/\s+/).filter(Boolean),find=w.length>0;
- const hit=find?live().filter(i=>w.every(x=>i.k.includes(x))):cur==='fav'?live().filter(i=>fav.has(i.id)):null;
- document.querySelector('header').hidden=find||!!cur;
- ls.innerHTML=hit?(cur==='fav'&&!find?'<div class="hd"><h2>Favoritos</h2></div>':'')+list(hit):cur==='pz'?'':cur==='rem'?'<div class="hd"><h2>Removidos</h2><p>Estes projetos não aparecem na biblioteca. Toque em Repor para os trazer de volta.</p></div>'+home(G.filter(g=>gone.has(g[0])),1):cur?project(cur):shown().length?home(shown()):'<div class="hd"><p>Todos os projetos foram removidos. Abra Removidos para os repor.</p></div>';
- $('tot').textContent=num(live().length)+' em '+shown().length+(shown().length===1?' projeto':' projetos')+'. Abra um projeto para ver todas as peças.';
- inicio3d();const pz=!find&&cur==='pz';$('pz').hidden=!pz;if(pz)startPz();
+ const w=norm(q.value).split(/\s+/).filter(Boolean),find=w.length>0,pg=!find&&cur==='pg',hm=!find&&!cur;
+ const hit=find?I.filter(i=>!gone.has(i.g)&&w.every(x=>i.k.includes(x))):cur==='fav'?I.filter(i=>!gone.has(i.g)&&fav.has(i.id)):null;
+ document.title='Biblioteca STL do Nico';document.querySelector('header').hidden=!hm;$('pg').hidden=!pg;$('pz').hidden=find||cur!=='pz';
+ $('ct').hidden=!hm;$('ct').innerHTML=['',...CT].map(c=>`<button class="bt" data-cat="${c}" aria-pressed="${c===cat}">${c||'Todas'}</button>`).join('');
+ if(pg)peca(byId[sel]);else ls.innerHTML=hit?(hit.length?(find?`<div class="tt"><p>${num(hit.length)}</p></div>`:'')+lista(hit):''):cur==='pz'?'':cur==='rem'?sec('Removidos','Toque em Repor para trazer o projeto de volta.',G.filter(g=>gone.has(g[0])).map(g=>proj(g,1))):home();
+ $('tot').textContent=num(I.filter(i=>!gone.has(i.g)).length)+' em '+shown().length+' projetos';
+ mostra3d(pg?byId[sel]:null);inicio3d();if(!find&&cur==='pz')startPz();
  $('no').hidden=!hit||hit.length>0;$('no').textContent=find?'Nenhuma peça com esse nome. Tente outra palavra.':'Ainda não há favoritos. Toque na estrela de uma peça para a pôr aqui.';
- $('ch').innerHTML=[['','Projetos'],['pz','Personalizar'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos']]:[])].map(([k,n])=>{const on=!find&&(k?cur===k:!cur);return`<button data-c="${k}" aria-pressed="${on}"${k==='fav'?' class="fv"':''}>${k==='fav'?star:!k&&name[cur]&&!find?'← ':''}${n}${k==='rem'?' ('+gone.size+')':''}</button>`}).join('');
- try{sessionStorage.stlq=q.value}catch(e){}
-}
-const go=k=>{q.value='';const h=k==='fav'?'favoritos':k==='rem'?'removidos':k==='pz'?'personalizar':k;if(location.hash.slice(1)===h){route();draw()}else location.hash=h;scrollTo(0,0)};
-addEventListener('hashchange',()=>{route();draw();scrollTo(0,0)});
-let tm;const say=(t)=>{const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,7000)};
+ $('ch').innerHTML=[['','Projetos'],['pz','Personalizar'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos ('+gone.size+')']]:[])].map(([k,n])=>`<button class="bt" data-c="${k}" aria-pressed="${!find&&(k?cur===k:hm)}">${n}</button>`).join('');
+ try{sessionStorage.stlq=q.value;sessionStorage.stlcat=cat}catch(e){}}
+const go=h=>{const t=q.value;q.value='';if(!cur&&!t)homeY=scrollY;if(decodeURIComponent(location.hash.slice(1))===h){route();draw();scrollTo(0,0)}else location.hash=h};
+addEventListener('hashchange',()=>{const era=cur;q.value='';route();draw();scrollTo(0,!cur&&era==='pg'?homeY:0)});
+let tm;const say=t=>{const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,6000)};
 const save=(n,d)=>{const a=document.createElement('a'),u=URL.createObjectURL(d instanceof Blob?d:new Blob([d]));a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 let busy=false;
 async function get(b){
  if(busy)return say('Espere o download atual terminar.');
- const i=I.find(x=>x.id===b.dataset.id),t=b.querySelector('b'),bar=b.querySelector('i');busy=true;b.disabled=true;t.textContent='Preparando';
- try{
-  let n=0;const prog=c=>{n+=c;const p=Math.min(100,Math.round(n/i.z*100));bar.style.width=p+'%';t.textContent='Preparando '+p+'%'};
-  const blob=i.f.endsWith('.3mf')?new Blob([await STL.gunzip(await STL.bytes(i.src[0],prog))]):await STL.build(i.src,prog);
-  save(i.f,blob);
- }catch(e){
-  say('Não consegui baixar. Verifique a conexão e tente de novo.');
- }finally{busy=false;b.disabled=false;t.textContent=kind(I.find(x=>x.id===b.dataset.id)||i);bar.style.width=0}
-}
-// favoritos: guardados neste navegador
-const keep=()=>{try{localStorage.stlfav=JSON.stringify([...fav]);localStorage.stlrem=JSON.stringify([...gone])}catch(e){}};
-const paint=()=>{if(cur==='fav')draw();else for(const b of document.querySelectorAll('[data-f]')){b.setAttribute('aria-pressed',fav.has(b.dataset.f));b.setAttribute('aria-label',lab(I.find(i=>i.id===b.dataset.f)))}};
-function mark(id){const on=!fav.has(id);on?fav.add(id):fav.delete(id);keep();paint();say(on?'Está nos favoritos.':'Saiu dos favoritos.')}
-function drop(k,on){on?gone.add(k):gone.delete(k);ask='';keep();if(on&&cur===k)go('');else if(cur==='rem'&&!gone.size)go('');else draw();
- say(on?name[k]+' foi removido. Para o repor, abra Removidos.':name[k]+' voltou à biblioteca.')}
-const focus=s=>{const e=document.querySelector(s);if(e)e.focus()};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.see)return abrir3d(b.dataset.see);if(b.dataset.f)return mark(b.dataset.f);
- if(b.dataset.r){ask=b.dataset.r;draw();return focus(`[data-n="${ask}"]`)}
- if(b.dataset.n){const k=b.dataset.n;ask='';draw();return focus(`[data-r="${k}"]`)}
- if(b.dataset.y)return drop(b.dataset.y,true);if(b.dataset.b)return drop(b.dataset.b,false);
- if(b.dataset.id)return get(b);if(b.dataset.p)return go(b.dataset.p);if(b.dataset.c!==undefined)go(b.dataset.c)});
+ const i=byId[b.dataset.id],t=b.querySelector('b'),bar=b.querySelector('i');busy=true;b.disabled=true;t.textContent='Preparando';
+ try{let n=0;const prog=c=>{n+=c;const p=Math.min(100,Math.round(n/i.z*100));bar.style.width=p+'%';t.textContent='Preparando '+p+'%'};
+  save(i.f,i.f.endsWith('.3mf')?new Blob([await STL.gunzip(await STL.bytes(i.src[0],prog))]):await STL.build(i.src,prog))
+ }catch(e){say('Não consegui baixar. Verifique a conexão e tente de novo.')}
+ finally{busy=false;b.disabled=false;t.textContent=kind(i);bar.style.width=0}}
+function mark(id){const on=!fav.has(id);on?fav.add(id):fav.delete(id);keep();if(cur==='fav'&&!q.value)draw();else for(const b of document.querySelectorAll(`[data-f="${id}"]`))b.outerHTML=favb(byId[id],b.className.replace(/^bt ?/,''),b.dataset.tx);focus(`[data-f="${id}"]`);say(on?'Está nos favoritos.':'Saiu dos favoritos.')}
+function drop(k,on){on?gone.add(k):gone.delete(k);ask='';keep();if(cur==='rem'&&!gone.size)go('');else draw();say(on?P[k].n+' foi removido. Para o repor, abra Removidos.':P[k].n+' voltou à biblioteca.')}
+const focus=s=>{const e=document.querySelector(s);if(e)e.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.f)return mark(d.f);
+ if(d.r){ask=d.r;draw();return focus(`[data-n="${ask}"]`)}if(d.n){ask='';draw();return focus(`[data-r="${d.n}"]`)}
+ if(d.y)return drop(d.y,true);if(d.b)return drop(d.b,false);if(d.id)return get(b);
+ if(d.copy)return navigator.clipboard.writeText(location.href.split('#')[0]+'#peca-'+d.copy).then(()=>say('Link copiado.'),()=>say('Não consegui copiar o link.'));
+ if(d.o)return go('peca-'+d.o);if(d.p)return go(d.p);
+ if(d.cat!==undefined){cat=d.cat;if(cur||q.value){go('');homeY=0}else draw();return}
+ if(d.c!==undefined)go({fav:'favoritos',rem:'removidos',pz:'personalizar'}[d.c]||'')});
 globalThis.siteSave=async(n,d)=>save(n,d);
-liga3d({pecas:byId,medidas:i=>i.d.map(x=>nf(x,1)).join(' × ')+' mm',tipo:kind,projeto:i=>name[i.g],vizinhas:i=>I.filter(x=>x.g===i.g&&x.src.length)});
-route();
-q.addEventListener('input',draw);draw();
+liga3d({pecas:byId,projeto:i=>P[i.g].n});
+route();q.addEventListener('input',draw);draw();
 // miniaturas: um único arquivo com todas, por id
-fetch('miniaturas.json').then(r=>r.json()).then(m=>{for(const i of I)i.u=m[i.id];
- for(const e of document.querySelectorAll('[data-t]'))e.src=m[e.dataset.t]}).catch(()=>say('As miniaturas não carregaram. Recarregue a página.'));
+fetch('miniaturas.json').then(r=>r.json()).then(m=>{for(const i of I)i.u=m[i.id];for(const e of document.querySelectorAll('[data-t]'))e.src=m[e.dataset.t];if(sel)mostra3d(byId[sel])}).catch(()=>say('As miniaturas não carregaram. Recarregue a página.'));
 }</script></body></html>

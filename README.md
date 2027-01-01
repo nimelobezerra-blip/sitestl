@@ -1,14 +1,14 @@
 # Biblioteca STL do Nico
 
-Site com 110 arquivos STL e 3MF para baixar e mais 41 peças só com imagem, em 32 projetos e 6 categorias: Cases de isqueiro, Tabuleiros, Figuras, Decoração, Úteis, Eletrônica e robôs.
+Site com 110 arquivos STL e 3MF para baixar e mais 41 peças só para ver em 3D, em 32 projetos e 6 categorias: Cases de isqueiro, Tabuleiros, Figuras, Decoração, Úteis, Eletrônica e robôs.
 
 - `index.html`: o site. As listas `G` (projetos: id, nome, peça da capa, categoria) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.
-- `ver3d.js` e `malha.js`: o visualizador 3D, no topo e na página de cada peça. As peças só com imagem não abrem em 3D.
+- `ver3d.js` e `malha.js`: o visualizador 3D, no topo e na página de cada peça. As peças que não se baixam giram com imagens de todos os ângulos, na pasta `v/`, sem a malha.
 - `aba.js`, `personalizar.js`, `trabalho.js` e `p/`: a aba Personalizar, com a case simples (só com o nome) e a case com tampa magnética.
 - `miniaturas.json`: as miniaturas, por `id` da peça.
 
-As peças só com imagem têm um botão para a biblioteca ou o projeto privado, porque a licença do original não permite partilhar o arquivo ou ainda falta confirmá-la.
+As peças sem arquivo mostram-se só em 3D, com imagens, porque a licença do original não permite partilhar o arquivo ou ainda falta confirmá-la.
 
 ## Créditos
 

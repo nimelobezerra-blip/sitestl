@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biblioteca STL do Nico</title>
-<meta name="description" content="Biblioteca de arquivos STL e 3MF para impressão 3D, com miniatura, medidas e download de cada peça.">
+<meta name="description" content="Biblioteca de arquivos STL e 3MF para impressão 3D, com miniatura, medidas, visualizador 3D e download de cada peça.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#14161c,#f2f3f7);--soft:light-dark(#555b6b,#b3b8c6);--tile:light-dark(#eceef4,#262a35);--rule:light-dark(#d5d9e4,#373c4a);--blue:#1b3fd8;--act:light-dark(#1b3fd8,#a9baff);--on:light-dark(#fff,#14161c);--bad:light-dark(#b3261e,#ffb4ab)}
@@ -14,8 +14,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:n
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
-<h1>Biblioteca STL do Nico</h1>
+<style>
+header[hidden]{display:none}header{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:end;padding-top:32px}
+header div{align-self:center;padding-bottom:32px}h1{font-size:clamp(36px,5vw,52px)}header p{margin-top:14px;font-size:18px;max-width:34ch}
+.hv{position:relative;padding:0!important}.hv canvas{display:block;width:100%;height:clamp(300px,40vw,430px);touch-action:pan-y;cursor:grab}.hv canvas:active{cursor:grabbing}
+.hv #hw{position:absolute;inset:40% 0 auto;margin:0 auto;text-align:center;max-width:none;pointer-events:none}
+.hl{display:flex;align-items:center;gap:8px;padding:0 0 20px!important}.hl>span{flex:1;text-align:center}.hl b{display:block;font-size:18px;line-height:1.25}.hl small{font-size:15px}
+.hl button{flex:none;min-height:44px;min-width:44px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;padding:4px 16px}.hl .s{background:#fff;color:var(--blue)}.hl button:hover{background:#fff;color:var(--blue)}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr);gap:0}header div{padding-bottom:20px}.hv canvas{height:300px}.hl{flex-wrap:wrap;justify-content:center}.hl>span{order:-1;flex:1 0 100%}}
+</style>
+<header class="b"><div><h1>Biblioteca STL do Nico</h1><p id="tot">159 arquivos em 25 projetos. Abra um projeto para ver todas as peças.</p></div><div class="hv"><canvas id="hc" aria-label="Peça da biblioteca em 3D. Arraste para girar."></canvas><p id="hw" role="status">Carregando a peça</p><div class="hl"><button id="ha" aria-label="Peça anterior">←</button><button id="hs" class="s">Ver em grande</button><span><b id="hn"></b><small id="hp"></small></span><button id="hb" aria-label="Peça seguinte">→</button></div></div></header>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:12px;display:grid;gap:10px}
 #q{width:100%;max-width:520px;min-height:46px;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}#q::placeholder{color:var(--soft);opacity:1}
@@ -84,8 +92,30 @@ article h3{font-size:17px;font-weight:600;line-height:1.25;margin-top:12px}artic
 <fieldset data-so="t" hidden><legend>Na impressão</legend><ol><li>Abra o 3MF no Anycubic Slicer Next. A case e a tampa já vêm em pé, sem suportes.</li><li>A impressora para na camada 14. Ponha 2 ímãs de 8 × 2 mm em cada peça, encostados à esquerda: o de trás com a marca para cima, o da frente para baixo.</li><li>Confirme que nenhum ímã passa da superfície e retome.</li></ol><small>O STL não leva a pausa. Para pôr os ímãs, use o 3MF.</small></fieldset></form></div></section>
 
 <main class="b"><div id="ls"></div><p id="no" hidden>Nenhuma peça com esse nome. Tente outra palavra ou escolha “Todos”.</p></main>
+<style>
+.see{display:block;position:relative;width:100%;border:0}.see span{position:absolute;inset:auto 8px 8px auto;background:var(--bg);color:var(--act);border-radius:16px;padding:4px 12px;font-size:14px;font-weight:600}.see:hover{outline:3px solid var(--act)}.see:hover span{background:var(--act);color:var(--on)}
+#v3{position:fixed;inset:0;z-index:8;background:rgb(10 12 20/.72);display:grid;place-items:center;padding:20px}
+#v3>div{background:var(--bg);border-radius:14px;width:min(1120px,100%);height:min(820px,100%);display:flex;flex-direction:column;overflow:hidden}
+.vt{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px}.vt div{flex:1}.vt h2{font-size:22px;line-height:1.2}.vt p{font-size:15px;color:var(--soft);margin-top:3px}
+#v3 button{min-height:44px;border:0;border-radius:22px;background:var(--tile);font-weight:600;padding:6px 16px}#v3 button:disabled{opacity:.45;cursor:default}#v3 [aria-pressed=true]{background:var(--act);color:var(--on)}
+.vp{position:relative;flex:1;min-height:0;background:var(--tile)}.vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.vp canvas:active{cursor:grabbing}
+#vw{position:absolute;inset:45% 0 auto;text-align:center;font-weight:600;pointer-events:none}#vw span{background:var(--bg);border-radius:22px;padding:8px 16px}
+#v3 .zo{position:absolute;inset:12px 12px auto auto;display:grid;gap:8px}#v3 .zo button{width:44px;padding:0;font-size:22px;background:var(--bg)}
+.vf{display:grid;gap:10px;padding:12px 18px 16px}.vf>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vf .n{margin-inline-start:auto;display:flex;gap:8px}
+#vc button{width:44px;padding:0;border:3px solid var(--rule)}#vc .of{width:auto;padding:4px 14px}#vc button[aria-pressed=true]{border-color:var(--act);outline:2px solid var(--act);outline-offset:1px}
+#v3 .dl{padding:0;margin:0 0 0 auto}#v3 .dl button{background:var(--act);color:var(--on);border-radius:22px;min-width:150px}#v3 .dl button:disabled{opacity:1;background:var(--tile);color:var(--ink)}
+@media(max-width:700px){#v3{padding:0}#v3>div{height:100%;border-radius:0}.vt{padding:12px 14px 8px}.vt h2{font-size:19px}.vf{padding:10px 14px 14px;gap:8px}.vf>div{flex-wrap:nowrap;overflow-x:auto;padding:3px}.vf>div>*{flex:none}#v3 .vf .dl{flex:1}#v3 .vf .dl button{min-width:0;padding-inline:8px}#v3 #va,#v3 #vz{padding-inline:12px}.vf #vc+div{overflow:visible}}
+</style>
+<div id="v3" role="dialog" aria-modal="true" aria-labelledby="vn" hidden><div>
+<div class="vt"><div><h2 id="vn"></h2><p id="vd"></p></div><button id="vx">Fechar</button></div>
+<div class="vp"><canvas id="vv" aria-label="Peça em 3D. Arraste para girar, use dois dedos ou a roda do rato para aproximar."></canvas><p id="vw" role="status"><span></span></p><div class="zo"><button data-m="1" aria-label="Aproximar">+</button><button data-m="2" aria-label="Afastar">−</button></div></div>
+<div class="vf"><div><button id="vg" aria-pressed="false">Girar sozinho</button><button data-w="inicio">Repor vista</button><button data-w="frente">Frente</button><button data-w="lado">Lado</button><button data-w="cima">Cima</button><button data-w="baixo">Baixo</button></div>
+<div id="vc" role="group" aria-label="Cor na imagem"></div>
+<div><button id="va">← Anterior</button><button id="vz">Seguinte →</button><div class="dl"><button id="vb"><i></i><b>Baixar</b></button></div></div></div>
+</div></div>
 <div id="msg" role="status" hidden></div>
 <script src="stl.js"></script>
+<script src="ver3d.js"></script>
 <script src="aba.js"></script>
 <script>{
 // projeto: [id, nome, peça da capa]; em cada peça, g = projeto e c = grupo dentro do projeto
@@ -266,7 +296,7 @@ const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6
 const kind=i=>i.f.endsWith('.3mf')?'Baixar 3MF':'Baixar STL';
 let fav=new Set;try{fav=new Set(JSON.parse(localStorage.stlfav||'[]'))}catch(e){}
 const lab=i=>(fav.has(i.id)?'Tirar dos favoritos: ':'Pôr nos favoritos: ')+i.n;
-const card=i=>`<article><div class="im"><img ${i.u?`src="${i.u}"`:""} data-t="${i.id}" width="520" height="520" alt="${i.n}"></div><h3>${i.n}</h3><p>${i.d.map(x=>nf(x,1)).join(' × ')} mm</p><p>${size(i.s)}, ${date(i.t)}</p><p>${i.f}</p>${i.x?'<p>Na imagem, as peças foram aproximadas.</p>':''}${i.dup?`<p>Igual a ${i.dup}</p>`:''}${i.nt?`<p>${i.nt}</p>`:''}<div class="dl">${i.l?`<a href="${i.l}">${i.lb||'Abrir na biblioteca privada'}</a>`:`<button data-id="${i.id}"><i></i><b>${kind(i)}</b></button>`}</div><button class="st" data-f="${i.id}" aria-pressed="${fav.has(i.id)}" aria-label="${lab(i)}">${star}</button></article>`;
+const card=i=>`<article>${i.src.length?`<button class="im see" data-see="${i.id}" aria-label="Ver em 3D: ${i.n}">${pic(i.id)}<span>Ver em 3D</span></button>`:`<div class="im"><img ${i.u?`src="${i.u}"`:""} data-t="${i.id}" width="520" height="520" alt="${i.n}"></div>`}<h3>${i.n}</h3><p>${i.d.map(x=>nf(x,1)).join(' × ')} mm</p><p>${size(i.s)}, ${date(i.t)}</p><p>${i.f}</p>${i.x?'<p>Na imagem, as peças foram aproximadas.</p>':''}${i.dup?`<p>Igual a ${i.dup}</p>`:''}${i.nt?`<p>${i.nt}</p>`:''}<div class="dl">${i.l?`<a href="${i.l}">${i.lb||'Abrir na biblioteca privada'}</a>`:`<button data-id="${i.id}"><i></i><b>${kind(i)}</b></button>`}</div><button class="st" data-f="${i.id}" aria-pressed="${fav.has(i.id)}" aria-label="${lab(i)}">${star}</button></article>`;
 const byId=Object.fromEntries(I.map(i=>[i.id,i]));
 const pic=id=>`<img ${byId[id].u?`src="${byId[id].u}"`:''} data-t="${id}" width="520" height="520" alt="">`;
 const num=n=>n+(n===1?' arquivo':' arquivos');
@@ -282,8 +312,10 @@ const list=a=>G.map(([k,n])=>{const x=a.filter(i=>i.g===k);return x.length?`<sec
 function draw(){
  const w=norm(q.value).split(/\s+/).filter(Boolean),find=w.length>0;
  const hit=find?live().filter(i=>w.every(x=>i.k.includes(x))):cur==='fav'?live().filter(i=>fav.has(i.id)):null;
+ document.querySelector('header').hidden=find||!!cur;
  ls.innerHTML=hit?(cur==='fav'&&!find?'<div class="hd"><h2>Favoritos</h2></div>':'')+list(hit):cur==='pz'?'':cur==='rem'?'<div class="hd"><h2>Removidos</h2><p>Estes projetos não aparecem na biblioteca. Toque em Repor para os trazer de volta.</p></div>'+home(G.filter(g=>gone.has(g[0])),1):cur?project(cur):shown().length?home(shown()):'<div class="hd"><p>Todos os projetos foram removidos. Abra Removidos para os repor.</p></div>';
- const pz=!find&&cur==='pz';$('pz').hidden=!pz;if(pz)startPz();
+ $('tot').textContent=num(live().length)+' em '+shown().length+(shown().length===1?' projeto':' projetos')+'. Abra um projeto para ver todas as peças.';
+ inicio3d();const pz=!find&&cur==='pz';$('pz').hidden=!pz;if(pz)startPz();
  $('no').hidden=!hit||hit.length>0;$('no').textContent=find?'Nenhuma peça com esse nome. Tente outra palavra.':'Ainda não há favoritos. Toque na estrela de uma peça para a pôr aqui.';
  $('ch').innerHTML=[['','Projetos'],['pz','Personalizar'],['fav','Favoritos'],...(gone.size||cur==='rem'?[['rem','Removidos']]:[])].map(([k,n])=>{const on=!find&&(k?cur===k:!cur);return`<button data-c="${k}" aria-pressed="${on}"${k==='fav'?' class="fv"':''}>${k==='fav'?star:!k&&name[cur]&&!find?'← ':''}${n}${k==='rem'?' ('+gone.size+')':''}</button>`}).join('');
  try{sessionStorage.stlq=q.value}catch(e){}
@@ -302,7 +334,7 @@ async function get(b){
   save(i.f,blob);
  }catch(e){
   say('Não consegui baixar. Verifique a conexão e tente de novo.');
- }finally{busy=false;b.disabled=false;t.textContent=kind(i);bar.style.width=0}
+ }finally{busy=false;b.disabled=false;t.textContent=kind(I.find(x=>x.id===b.dataset.id)||i);bar.style.width=0}
 }
 // favoritos: guardados neste navegador
 const keep=()=>{try{localStorage.stlfav=JSON.stringify([...fav]);localStorage.stlrem=JSON.stringify([...gone])}catch(e){}};
@@ -312,12 +344,13 @@ function drop(k,on){on?gone.add(k):gone.delete(k);ask='';keep();if(on&&cur===k)g
  say(on?name[k]+' foi removido. Para o repor, abra Removidos.':name[k]+' voltou à biblioteca.')}
 const focus=s=>{const e=document.querySelector(s);if(e)e.focus()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.f)return mark(b.dataset.f);
+ if(b.dataset.see)return abrir3d(b.dataset.see);if(b.dataset.f)return mark(b.dataset.f);
  if(b.dataset.r){ask=b.dataset.r;draw();return focus(`[data-n="${ask}"]`)}
  if(b.dataset.n){const k=b.dataset.n;ask='';draw();return focus(`[data-r="${k}"]`)}
  if(b.dataset.y)return drop(b.dataset.y,true);if(b.dataset.b)return drop(b.dataset.b,false);
  if(b.dataset.id)return get(b);if(b.dataset.p)return go(b.dataset.p);if(b.dataset.c!==undefined)go(b.dataset.c)});
 globalThis.siteSave=async(n,d)=>save(n,d);
+liga3d({pecas:byId,medidas:i=>i.d.map(x=>nf(x,1)).join(' × ')+' mm',tipo:kind,projeto:i=>name[i.g],vizinhas:i=>I.filter(x=>x.g===i.g&&x.src.length)});
 route();
 q.addEventListener('input',draw);draw();
 // miniaturas: um único arquivo com todas, por id

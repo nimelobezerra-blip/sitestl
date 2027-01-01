@@ -4,6 +4,7 @@ Site com 111 arquivos STL e 3MF para baixar e mais 48 peças só com imagem, em 
 
 - `index.html`: o site. As listas `G` (projetos) e `I` (peças) ficam no script do fim da página.
 - `f/`: as peças. Os `.bin` estão compactados, e o site monta o STL ou 3MF ao baixar.
+- `ver3d.js` e `malha.js`: o visualizador 3D, no topo e na janela de cada peça. As peças só com imagem não abrem em 3D.
 - `aba.js`, `personalizar.js`, `trabalho.js` e `p/`: a aba Personalizar, com a case simples (só com o nome) e a case com tampa magnética.
 - `miniaturas.json`: as miniaturas, por `id` da peça.
 

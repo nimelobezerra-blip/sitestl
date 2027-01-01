@@ -38,7 +38,7 @@ startPz=async()=>{if(on)return;on=true;load();$('pco').innerHTML=CO.map(([a,c],i
  try{
   try{w=new Worker('trabalho.js',{type:'module'})}catch(e){w={postMessage(){setTimeout(()=>w.onerror())}}}
   w.onmessage=({data:{id,out,erro}})=>{const p=wait.get(id);wait.delete(id);p&&(erro?p[1](new Error(erro)):p[0](out))};w.onerror=()=>{for(const[,j]of wait.values())j(new Error('trabalho'));wait.clear()};
-  const js=new Promise((r,j)=>{const s=document.createElement('script');s.src='p/three.js';s.onload=r;s.onerror=j;document.head.append(s)});
+  const js=script('p/three.js');
   const[l,s]=await Promise.all([fetch('p/letras.json').then(r=>r.json()),call('start').catch(async()=>{w='pagina';await import(new URL('trabalho.js',document.baseURI).href);return call('start')}),js.catch(()=>0)]);F=l;if(!F[st.font])st.font=0;if(!CO[st.cor])st.cor=0;fonts();
   try{V=view(s.cap);V.cor(CO[st.cor][1]);labels()}catch(e){V=null}
   make();
